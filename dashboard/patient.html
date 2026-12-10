@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Dashboard — Smart Medicine Passport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a class="brand" href="patient.html"><span class="logo-mark"><i data-lucide="shield-plus"></i></span> MedPassport</a>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Main</div>
+      <a class="side-link" href="patient.html"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+      <a class="side-link" href="prescriptions.html"><i data-lucide="file-text"></i> My Prescriptions</a>
+      <a class="side-link" href="upload.html"><i data-lucide="upload"></i> Upload Prescription</a>
+      <a class="side-link" href="medicines.html"><i data-lucide="pill"></i> My Medicines</a>
+      <a class="side-link" href="schedule.html"><i data-lucide="calendar-clock"></i> Medicine Schedule</a>
+      <div class="nav-label">Account</div>
+      <a class="side-link" href="qr-code.html"><i data-lucide="qr-code"></i> My QR Code</a>
+      <a class="side-link" href="profile.html"><i data-lucide="user"></i> Profile</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="side-user">
+        <span class="avatar" data-user-initials>AR</span>
+        <div><div class="who" data-user-name>Ayesha Rahman</div><div class="role" data-user-role>Patient</div></div>
+      </div>
+      <a class="side-link" href="#" data-logout><i data-lucide="log-out"></i> Logout</a>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop"></div>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
+      <div class="page-title">Dashboard</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="Search..." /></div>
+      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <span class="avatar" data-user-initials>AR</span>
+    </header>
+
+    <main class="content">
+      <!-- Welcome -->
+      <div class="flex justify-between items-center wrap mb-3" style="gap:1rem">
+        <div>
+          <h1 style="font-size:1.5rem;margin-bottom:.25rem">Welcome back, <span data-user-name>Ayesha</span> 👋</h1>
+          <p style="color:var(--muted);margin:0">Here's your health overview for today.</p>
+        </div>
+        <a href="upload.html" class="btn btn-teal"><i data-lucide="upload"></i> Upload Prescription</a>
+      </div>
+
+      <!-- Stats -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="top"><span class="stat-icon teal"><i data-lucide="file-text"></i></span><span class="badge">Total</span></div>
+          <div class="num" id="statPrescriptions">0</div>
+          <div class="lbl">Total Prescriptions</div>
+        </div>
+        <div class="stat-card">
+          <div class="top"><span class="stat-icon navy"><i data-lucide="pill"></i></span><span class="badge navy">Active</span></div>
+          <div class="num" id="statMedicines">0</div>
+          <div class="lbl">Active Medicines</div>
+        </div>
+        <div class="stat-card">
+          <div class="top"><span class="stat-icon accent"><i data-lucide="sun"></i></span><span class="badge accent">Today</span></div>
+          <div class="num" id="statToday">0</div>
+          <div class="lbl">Today's Doses</div>
+        </div>
+        <div class="stat-card">
+          <div class="top"><span class="stat-icon blue"><i data-lucide="bell-ring"></i></span><span class="badge gray">Upcoming</span></div>
+          <div class="num" id="statReminders">0</div>
+          <div class="lbl">Upcoming Reminders</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <!-- Today's schedule -->
+        <div>
+          <div class="panel mb-3">
+            <div class="panel-head">
+              <h3><i data-lucide="calendar-clock" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Today's Medicine Schedule</h3>
+              <a href="schedule.html" class="btn btn-ghost btn-sm">View all</a>
+            </div>
+            <div class="panel-body" id="todaySchedule"></div>
+          </div>
+
+          <!-- Recent prescriptions -->
+          <div class="panel">
+            <div class="panel-head">
+              <h3><i data-lucide="file-text" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Recent Prescriptions</h3>
+              <a href="prescriptions.html" class="btn btn-ghost btn-sm">View all</a>
+            </div>
+            <div class="panel-body tight" id="recentPrescriptions"></div>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div>
+          <div class="panel mb-3">
+            <div class="panel-head"><h3><i data-lucide="qr-code" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Patient QR Code</h3></div>
+            <div class="panel-body center">
+              <div class="qr-canvas-wrap"><div id="qr-preview"></div></div>
+              <div class="qr-id" id="qrPreviewId">SMP-2024-0042</div>
+              <a href="qr-code.html" class="btn btn-teal btn-sm mt-2 btn-block"><i data-lucide="maximize"></i> Open My QR Code</a>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3><i data-lucide="bell" style="width:18px;height:18px;vertical-align:middle;color:var(--accent-600)"></i> Upcoming Reminders</h3></div>
+            <div class="panel-body" id="upcomingReminders"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+  requireRole('patient');
+
+  const pid = CURRENT_PATIENT_ID;
+  const patient = DB.patient(pid);
+  const prescriptions = DB.patientPrescriptions(pid);
+  const medicines = DB.patientMedicines(pid);
+  const reminders = DB.patientReminders(pid);
+  const activeMeds = medicines.filter(m => m.end >= '2024-05-09');
+
+  // Names
+  document.querySelectorAll('[data-user-name]').forEach(el => {
+    if (el.tagName === 'H1' || el.tagName === 'SPAN') {} 
+  });
+
+  // Stats
+  document.getElementById('statPrescriptions').textContent = prescriptions.length;
+  document.getElementById('statMedicines').textContent = activeMeds.length;
+  document.getElementById('statToday').textContent = reminders.filter(r => r.date === '2024-05-09').length;
+  document.getElementById('statReminders').textContent = reminders.filter(r => r.status === 'pending').length;
+
+  // Today's schedule
+  const slots = ['Morning', 'Afternoon', 'Evening'];
+  const today = reminders.filter(r => r.date === '2024-05-09');
+  const schedEl = document.getElementById('todaySchedule');
+  if (!today.length) {
+    schedEl.innerHTML = '<div class="empty-state"><div class="es-icon"><i data-lucide="calendar-x"></i></div><h3>No doses today</h3><p>You have no medicines scheduled for today.</p></div>';
+  } else {
+    schedEl.innerHTML = slots.map(slot => {
+      const items = today.filter(r => r.slot === slot);
+      if (!items.length) return '';
+      return '<div class="sched-group"><h4>' + slot + '</h4>' + items.map(r =>
+        '<div class="sched-item ' + (r.status === 'taken' ? 'taken' : '') + '">' +
+          '<span class="sched-time">' + r.time + '</span>' +
+          '<div class="sched-med"><div class="name">' + escapeHtml(r.medicine) + '</div><div class="desc">' + escapeHtml(r.dose) + '</div></div>' +
+          '<span class="badge ' + (r.status === 'taken' ? '' : 'accent') + '">' + (r.status === 'taken' ? 'Taken' : 'Pending') + '</span>' +
+        '</div>'
+      ).join('') + '</div>';
+    }).join('');
+  }
+
+  // Recent prescriptions
+  const recentEl = document.getElementById('recentPrescriptions');
+  recentEl.innerHTML = prescriptions.slice(0, 4).map(p =>
+    '<div class="list-row" style="padding:1rem 1.4rem">' +
+      '<span class="icon-badge" style="margin:0;width:42px;height:42px;border-radius:11px"><i data-lucide="file-text"></i></span>' +
+      '<div class="info"><div class="t1">' + escapeHtml(p.title) + '</div><div class="t2">' + escapeHtml(p.doctor) + ' · ' + fmtDate(p.date) + '</div></div>' +
+      '<span class="badge ' + (p.status === 'Active' ? '' : 'gray') + '">' + p.status + '</span>' +
+    '</div>'
+  ).join('') || '<div class="empty-state"><p>No prescriptions yet.</p></div>';
+
+  // Upcoming reminders
+  const upEl = document.getElementById('upcomingReminders');
+  const upcoming = reminders.filter(r => r.status === 'pending').slice(0, 4);
+  upEl.innerHTML = upcoming.map(r =>
+    '<div class="list-row" style="padding:.7rem 0">' +
+      '<span class="icon-badge accent" style="margin:0;width:38px;height:38px;border-radius:10px"><i data-lucide="bell"></i></span>' +
+      '<div class="info"><div class="t1">' + escapeHtml(r.medicine) + '</div><div class="t2">' + r.slot + ' · ' + r.time + '</div></div>' +
+    '</div>'
+  ).join('') || '<p class="text-muted-2" style="font-size:.88rem">No upcoming reminders.</p>';
+
+  // QR preview
+  const qrId = patient ? patient.id : pid;
+  document.getElementById('qrPreviewId').textContent = qrId;
+  if (window.QRCode) {
+    new QRCode(document.getElementById('qr-preview'), {
+      text: 'SMP-DEMO:' + qrId, width: 150, height: 150,
+      colorDark: '#193653', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M,
+    });
+  }
+
+  initSidebar();
+  initLogout();
+  refreshIcons();
+</script>
+</body>
+</html>

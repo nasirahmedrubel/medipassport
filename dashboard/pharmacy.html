@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharmacy Dashboard — Smart Medicine Passport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-backdrop"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
+      <div class="page-title">Pharmacy Dashboard</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="Search..." /></div>
+      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <span class="avatar" data-user-initials>MP</span>
+    </header>
+    <main class="content">
+      <div class="flex justify-between items-center wrap mb-3" style="gap:1rem">
+        <div>
+          <h1 style="font-size:1.5rem;margin-bottom:.25rem">Welcome, <span data-user-name>MediCare Pharmacy</span></h1>
+          <p style="color:var(--muted);margin:0">Here's your pharmacy activity overview.</p>
+        </div>
+        <a href="scan.html" class="btn btn-teal"><i data-lucide="scan-line"></i> Scan Patient QR</a>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><div class="top"><span class="stat-icon teal"><i data-lucide="scan-line"></i></span><span class="badge">Total</span></div><div class="num" id="statScans">0</div><div class="lbl">Total Scans</div></div>
+        <div class="stat-card"><div class="top"><span class="stat-icon navy"><i data-lucide="users"></i></span><span class="badge navy">Unique</span></div><div class="num" id="statPatients">0</div><div class="lbl">Patients Accessed</div></div>
+        <div class="stat-card"><div class="top"><span class="stat-icon accent"><i data-lucide="activity"></i></span><span class="badge accent">Today</span></div><div class="num" id="statToday">0</div><div class="lbl">Today's Activity</div></div>
+        <div class="stat-card"><div class="top"><span class="stat-icon blue"><i data-lucide="badge-check"></i></span><span class="badge">Status</span></div><div class="num" style="font-size:1.3rem;padding-top:.4rem">Approved</div><div class="lbl">Pharmacy Status</div></div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="panel">
+          <div class="panel-head"><h3><i data-lucide="folder-open" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Recent Patient Access</h3><a href="access-history.html" class="btn btn-ghost btn-sm">View all</a></div>
+          <div class="panel-body" id="recentAccess"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3><i data-lucide="activity" style="width:18px;height:18px;vertical-align:middle;color:var(--accent-600)"></i> Recent Activities</h3></div>
+          <div class="panel-body" id="recentActivities"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script>
+  requireRole('pharmacy');
+  mountSidebar('pharmacy');
+
+  const scans = DB.scans();
+  const uniquePatients = new Set(scans.map(s => s.patientId)).size;
+  const todayScans = scans.filter(s => (s.time || '').startsWith('2024-05-09')).length;
+
+  document.getElementById('statScans').textContent = scans.length;
+  document.getElementById('statPatients').textContent = uniquePatients;
+  document.getElementById('statToday').textContent = todayScans;
+
+  document.getElementById('recentAccess').innerHTML = scans.slice(0, 5).map(s =>
+    '<div class="list-row">' +
+      '<span class="avatar">' + initials(s.patient) + '</span>' +
+      '<div class="info"><div class="t1">' + escapeHtml(s.patient) + '</div><div class="t2">' + s.patientId + ' · ' + s.time + '</div></div>' +
+      '<a href="patient-record.html?id=' + encodeURIComponent(s.patientId) + '" class="btn btn-ghost btn-sm">View</a>' +
+    '</div>'
+  ).join('') || '<div class="empty-state"><div class="es-icon"><i data-lucide="inbox"></i></div><h3>No scans yet</h3><p>Patient access will appear here after scanning a QR code.</p></div>';
+
+  const acts = DB.activities().slice(0, 5);
+  document.getElementById('recentActivities').innerHTML = acts.map(a =>
+    '<div class="list-row">' +
+      '<span class="icon-badge ' + (a.role === 'Pharmacy' ? '' : 'navy') + '" style="margin:0;width:38px;height:38px;border-radius:10px"><i data-lucide="' + (a.role === 'Pharmacy' ? 'scan-line' : a.role === 'Admin' ? 'shield' : 'user') + '"></i></span>' +
+      '<div class="info"><div class="t1">' + escapeHtml(a.action) + '</div><div class="t2">' + escapeHtml(a.actor) + ' · ' + a.time + '</div></div>' +
+    '</div>'
+  ).join('');
+
+  refreshIcons();
+</script>
+</body>
+</html>

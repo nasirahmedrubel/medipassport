@@ -1,7 +1,18 @@
 {
   "permissions": {
     "allow": [
-      "Shell(git:*)"
+      "Shell(git:*)",
+      "Shell(node --version)",
+      "Shell(php --version)",
+      "Shell(for:*)",
+      "Shell(assetsjsdata.js:*)",
+      "Shell(do:*)",
+      "Shell(php -S 127.0.0.1:8099)",
+      "Shell(index.html:*)",
+      "Shell(node .commandcode_check.js .)",
+      "Shell(https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js:*)",
+      "Shell(node .commandcode_links.js .)",
+      "Shell(del:*)"
     ],
     "deny": [],
     "defaultMode": "default"

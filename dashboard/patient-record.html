@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Record — Smart Medicine Passport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-backdrop"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
+      <div class="page-title">Patient Record</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="Search..." /></div>
+      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <span class="avatar" data-user-initials>MP</span>
+    </header>
+    <main class="content">
+      <div class="flex justify-between items-center wrap mb-3" style="gap:1rem">
+        <div>
+          <a href="records.html" class="btn btn-ghost btn-sm mb-2"><i data-lucide="arrow-left"></i> Back to Records</a>
+          <h1 style="font-size:1.4rem;margin-bottom:.25rem" id="recName">Patient Record</h1>
+          <p style="color:var(--muted);margin:0" id="recMeta">—</p>
+        </div>
+        <span class="badge accent" style="font-size:.8rem;padding:.5rem .9rem"><i data-lucide="flask-conical" style="width:14px;height:14px"></i> Demo Data</span>
+      </div>
+
+      <div id="recordBody"></div>
+    </main>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script>
+  requireRole('pharmacy');
+  mountSidebar('pharmacy');
+
+  const params = new URLSearchParams(location.search);
+  const pid = params.get('id') || 'SMP-2024-0042';
+  const patient = DB.patient(pid);
+
+  if (!patient) {
+    document.getElementById('recordBody').innerHTML = '<div class="empty-state"><div class="es-icon"><i data-lucide="user-x"></i></div><h3>Patient not found</h3><p>No demo patient exists with ID ' + escapeHtml(pid) + '.</p><a href="records.html" class="btn btn-teal btn-sm mt-2">Back to Records</a></div>';
+    refreshIcons();
+  } else {
+    document.getElementById('recName').textContent = patient.name;
+    document.getElementById('recMeta').textContent = 'Patient ID: ' + patient.id + ' · Blood ' + (patient.blood || '—') + ' · Joined ' + fmtDate(patient.joined);
+
+    const prescriptions = DB.patientPrescriptions(pid);
+    const medicines = DB.patientMedicines(pid);
+
+    const prescHtml = prescriptions.map(p =>
+      '<div class="card mb-2" style="box-shadow:none;border-left:4px solid var(--teal)">' +
+        '<div class="flex justify-between items-center wrap mb-1"><div style="font-weight:700;color:var(--navy)">' + escapeHtml(p.title) + '</div><span class="badge ' + (p.status === 'Active' ? '' : 'gray') + '">' + p.status + '</span></div>' +
+        '<div style="font-size:.82rem;color:var(--muted);margin-bottom:.5rem">' + escapeHtml(p.doctor) + ' · ' + escapeHtml(p.hospital) + ' · ' + fmtDate(p.date) + '</div>' +
+        '<div style="font-size:.85rem"><strong>Notes:</strong> ' + escapeHtml(p.notes || '—') + '</div>' +
+      '</div>'
+    ).join('') || '<p class="text-muted-2">No prescriptions on record.</p>';
+
+    const medsHtml = medicines.map(m =>
+      '<div class="list-row">' +
+        '<span class="icon-badge" style="margin:0;width:40px;height:40px;border-radius:11px"><i data-lucide="pill"></i></span>' +
+        '<div class="info"><div class="t1">' + escapeHtml(m.name) + ' ' + escapeHtml(m.strength || '') + '</div><div class="t2">' + escapeHtml(m.dosage) + ' · ' + escapeHtml(m.frequency) + ' · ' + escapeHtml(m.duration || '') + '</div></div>' +
+      '</div>' +
+      '<div style="background:var(--bg);border-radius:10px;padding:.6rem .9rem;font-size:.82rem;margin:-.2rem 0 .6rem 3.5rem"><strong>Instruction:</strong> ' + escapeHtml(m.instruction || '—') + '</div>'
+    ).join('') || '<p class="text-muted-2">No medicines on record.</p>';
+
+    document.getElementById('recordBody').innerHTML =
+      '<div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">' +
+        '<div class="stat-card"><div class="top"><span class="stat-icon teal"><i data-lucide="file-text"></i></span></div><div class="num">' + prescriptions.length + '</div><div class="lbl">Prescriptions</div></div>' +
+        '<div class="stat-card"><div class="top"><span class="stat-icon navy"><i data-lucide="pill"></i></span></div><div class="num">' + medicines.length + '</div><div class="lbl">Medicines</div></div>' +
+        '<div class="stat-card"><div class="top"><span class="stat-icon accent"><i data-lucide="phone"></i></span></div><div class="num" style="font-size:1rem;padding-top:.5rem">' + escapeHtml(patient.phone || '—') + '</div><div class="lbl">Contact</div></div>' +
+      '</div>' +
+      '<div class="dash-grid">' +
+        '<div class="panel"><div class="panel-head"><h3>Prescription History</h3></div><div class="panel-body">' + prescHtml + '</div></div>' +
+        '<div class="panel"><div class="panel-head"><h3>Relevant Medicines</h3></div><div class="panel-body">' + medsHtml + '</div></div>' +
+      '</div>' +
+      '<div class="demo-note" style="margin-top:1.25rem"><i data-lucide="shield-check" style="width:14px;height:14px;vertical-align:middle"></i> Access is authorized and logged. This is fictional demo data only — not a real patient.</div>';
+
+    refreshIcons();
+  }
+</script>
+</body>
+</html>

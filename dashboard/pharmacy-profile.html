@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharmacy Profile — Smart Medicine Passport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-backdrop"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
+      <div class="page-title">Pharmacy Profile</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="Search..." /></div>
+      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <span class="avatar" data-user-initials>MP</span>
+    </header>
+    <main class="content">
+      <h1 style="font-size:1.4rem;margin-bottom:.25rem">Pharmacy Profile</h1>
+      <p style="color:var(--muted);margin-bottom:1.5rem">Manage your pharmacy information and status.</p>
+
+      <div class="dash-grid">
+        <div class="panel">
+          <div class="panel-head"><h3><i data-lucide="store" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Business Details</h3></div>
+          <div class="panel-body">
+            <form id="pharmForm" novalidate>
+              <div class="form-group"><label class="form-label">Pharmacy Name</label><input class="form-control" id="phName" required /></div>
+              <div class="form-group"><label class="form-label">Owner / Company</label><input class="form-control" id="phOwner" /></div>
+              <div class="grid grid-2" style="gap:.9rem">
+                <div class="form-group"><label class="form-label">Email</label><input class="form-control" type="email" id="phEmail" /></div>
+                <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="phPhone" /></div>
+              </div>
+              <div class="form-group"><label class="form-label">Address</label><input class="form-control" id="phAddress" /></div>
+              <button type="submit" class="btn btn-teal"><i data-lucide="save"></i> Save Changes</button>
+            </form>
+          </div>
+        </div>
+        <div>
+          <div class="panel mb-3">
+            <div class="panel-head"><h3><i data-lucide="badge-check" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Verification Status</h3></div>
+            <div class="panel-body">
+              <div class="flex items-center gap-2 mb-2"><span class="badge" id="phStatusBadge">Approved</span><span class="badge gray" id="phIdBadge">PHM-001</span></div>
+              <p class="text-muted-2" style="font-size:.85rem;margin:0">Your pharmacy is a verified partner in this demo and can access patient records via QR scan.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3><i data-lucide="rotate-ccw" style="width:18px;height:18px;vertical-align:middle;color:var(--danger)"></i> Demo Data</h3></div>
+            <div class="panel-body">
+              <p class="text-muted-2" style="font-size:.85rem">Reset all demo data to its original state.</p>
+              <button class="btn btn-ghost btn-block" id="resetBtn" style="color:var(--danger);border-color:rgba(217,83,79,.3)"><i data-lucide="rotate-ccw"></i> Reset Demo Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script>
+  requireRole('pharmacy');
+  mountSidebar('pharmacy');
+  const PHARM_ID = 'PHM-001';
+
+  function fill() {
+    const p = DB.pharmacies().find(x => x.id === PHARM_ID) || {};
+    document.getElementById('phName').value = p.name || '';
+    document.getElementById('phOwner').value = p.owner || '';
+    document.getElementById('phEmail').value = p.email || '';
+    document.getElementById('phPhone').value = p.phone || '';
+    document.getElementById('phAddress').value = p.address || '';
+    document.getElementById('phIdBadge').textContent = p.id || PHARM_ID;
+    const badge = document.getElementById('phStatusBadge');
+    badge.textContent = (p.status || 'approved').charAt(0).toUpperCase() + (p.status || 'approved').slice(1);
+    badge.className = 'badge ' + (p.status === 'approved' ? '' : 'gray');
+  }
+
+  document.getElementById('pharmForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('phName').value.trim();
+    if (!name) { toast('Pharmacy name is required.', 'warning'); return; }
+    const list = DB.pharmacies();
+    const idx = list.findIndex(x => x.id === PHARM_ID);
+    if (idx >= 0) {
+      list[idx] = Object.assign(list[idx], {
+        name,
+        owner: document.getElementById('phOwner').value.trim(),
+        email: document.getElementById('phEmail').value.trim(),
+        phone: document.getElementById('phPhone').value.trim(),
+        address: document.getElementById('phAddress').value.trim(),
+      });
+      smpSet(SMK.PHARMACIES, list);
+    }
+    toast('Pharmacy profile updated.', 'success');
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    confirmAction({ title: 'Reset all demo data?', text: 'This restores original sample data.', confirmText: 'Reset', danger: true }).then(ok => {
+      if (!ok) return;
+      DB.resetAll(); toast('Demo data reset.', 'success'); setTimeout(() => location.reload(), 700);
+    });
+  });
+
+  fill();
+</script>
+</body>
+</html>

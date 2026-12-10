@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Medicines — Smart Medicine Passport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-backdrop"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
+      <div class="page-title">My Medicines</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" id="medSearch" placeholder="Search medicines..." /></div>
+      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <span class="avatar" data-user-initials>AR</span>
+    </header>
+    <main class="content">
+      <div class="flex justify-between items-center wrap mb-3" style="gap:1rem">
+        <div>
+          <h1 style="font-size:1.4rem;margin-bottom:.25rem">My Medicines</h1>
+          <p style="color:var(--muted);margin:0">Manage your medicines and doctor's instructions.</p>
+        </div>
+        <button class="btn btn-teal" onclick="openMedForm()"><i data-lucide="plus"></i> Add Medicine</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>All Medicines <span class="badge gray" id="medCount">0</span></h3></div>
+        <div class="panel-body tight">
+          <div class="table-wrap" style="border:none;border-radius:0">
+            <table class="data-table">
+              <thead><tr><th>Medicine</th><th>Dosage</th><th>Frequency</th><th>Duration</th><th style="text-align:right">Actions</th></tr></thead>
+              <tbody id="medTable"></tbody>
+            </table>
+          </div>
+          <div id="medEmpty" class="hidden"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Medicine form modal -->
+<div id="medModal" class="modal-mask hidden">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="medModalTitle">Add Medicine</h3><button class="icon-btn" onclick="closeModal('medModal')"><i data-lucide="x"></i></button></div>
+    <div class="modal-body">
+      <form id="medForm" novalidate>
+        <input type="hidden" id="mId" />
+        <div class="form-group"><label class="form-label">Medicine Name</label><input class="form-control" id="mName" placeholder="e.g. Amoxicillin" required /></div>
+        <div class="grid grid-2" style="gap:.9rem">
+          <div class="form-group"><label class="form-label">Strength</label><input class="form-control" id="mStrength" placeholder="e.g. 500 mg" /></div>
+          <div class="form-group"><label class="form-label">Form</label><input class="form-control" id="mForm" placeholder="e.g. Tablet" /></div>
+        </div>
+        <div class="grid grid-2" style="gap:.9rem">
+          <div class="form-group"><label class="form-label">Dosage</label><input class="form-control" id="mDosage" placeholder="e.g. 1 tablet" required /></div>
+          <div class="form-group"><label class="form-label">Frequency</label><input class="form-control" id="mFrequency" placeholder="e.g. Three times daily" required /></div>
+        </div>
+        <div class="grid grid-2" style="gap:.9rem">
+          <div class="form-group"><label class="form-label">Start Date</label><input class="form-control" type="date" id="mStart" /></div>
+          <div class="form-group"><label class="form-label">End Date</label><input class="form-control" type="date" id="mEnd" /></div>
+        </div>
+        <div class="form-group"><label class="form-label">Duration</label><input class="form-control" id="mDuration" placeholder="e.g. 7 days" /></div>
+        <div class="form-group"><label class="form-label">Doctor</label><input class="form-control" id="mDoctor" placeholder="e.g. Dr. Mahmud Karim" /></div>
+        <div class="form-group"><label class="form-label">Doctor's Instructions</label><textarea class="form-control" id="mInstruction" placeholder="Instructions from your doctor..."></textarea></div>
+      </form>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('medModal')">Cancel</button><button class="btn btn-teal" onclick="saveMed()">Save</button></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script>
+  requireRole('patient');
+  mountSidebar('patient');
+  const pid = CURRENT_PATIENT_ID;
+  let filterText = '';
+
+  function render() {
+    let list = DB.patientMedicines(pid);
+    if (filterText) list = list.filter(m => (m.name + ' ' + m.frequency).toLowerCase().includes(filterText.toLowerCase()));
+    document.getElementById('medCount').textContent = list.length;
+    const tbody = document.getElementById('medTable');
+    const empty = document.getElementById('medEmpty');
+    if (!list.length) {
+      tbody.innerHTML = ''; empty.classList.remove('hidden');
+      empty.innerHTML = '<div class="empty-state"><div class="es-icon"><i data-lucide="pill"></i></div><h3>No medicines yet</h3><p>Add your first medicine to start tracking it.</p></div>';
+      refreshIcons(); return;
+    }
+    empty.classList.add('hidden');
+    tbody.innerHTML = list.map(m =>
+      '<tr>' +
+        '<td><div style="font-weight:700;color:var(--navy)">' + escapeHtml(m.name) + ' <span style="font-weight:500;color:var(--muted);font-size:.8rem">' + escapeHtml(m.strength || '') + '</span></div><div style="font-size:.78rem;color:var(--muted)">' + escapeHtml(m.doctor || '') + '</div></td>' +
+        '<td>' + escapeHtml(m.dosage) + '</td>' +
+        '<td>' + escapeHtml(m.frequency) + '</td>' +
+        '<td>' + escapeHtml(m.duration || '—') + '</td>' +
+        '<td style="text-align:right"><button class="btn btn-ghost btn-sm" onclick="viewMed(\'' + m.id + '\')">View</button> <button class="btn btn-ghost btn-sm" onclick="openMedForm(\'' + m.id + '\')">Edit</button> <button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="deleteMed(\'' + m.id + '\')">Delete</button></td>' +
+      '</tr>'
+    ).join('');
+    refreshIcons();
+  }
+
+  function viewMed(id) {
+    const m = DB.medicine(id);
+    if (!m) return;
+    Swal.fire({
+      title: m.name + (m.strength ? ' ' + m.strength : ''),
+      html:
+        '<div style="text-align:left;font-size:.9rem">' +
+        '<p><strong>Form:</strong> ' + escapeHtml(m.form || '—') + '</p>' +
+        '<p><strong>Dosage:</strong> ' + escapeHtml(m.dosage) + '</p>' +
+        '<p><strong>Frequency:</strong> ' + escapeHtml(m.frequency) + '</p>' +
+        '<p><strong>Duration:</strong> ' + escapeHtml(m.duration || '—') + '</p>' +
+        '<p><strong>Start:</strong> ' + fmtDate(m.start) + ' &nbsp; <strong>End:</strong> ' + fmtDate(m.end) + '</p>' +
+        '<p><strong>Doctor:</strong> ' + escapeHtml(m.doctor || '—') + '</p>' +
+        '<div style="background:#f1f7f8;padding:.75rem 1rem;border-radius:10px;margin-top:.5rem"><strong>Instructions:</strong><br>' + escapeHtml(m.instruction || '—') + '</div>' +
+        '</div>',
+      confirmButtonText: 'Close', confirmButtonColor: '#15958e',
+    });
+  }
+
+  function openMedForm(id) {
+    const form = document.getElementById('medForm');
+    form.reset();
+    document.getElementById('mId').value = '';
+    if (id) {
+      const m = DB.medicine(id);
+      if (m) {
+        document.getElementById('medModalTitle').textContent = 'Edit Medicine';
+        document.getElementById('mId').value = m.id;
+        document.getElementById('mName').value = m.name || '';
+        document.getElementById('mStrength').value = m.strength || '';
+        document.getElementById('mForm').value = m.form || '';
+        document.getElementById('mDosage').value = m.dosage || '';
+        document.getElementById('mFrequency').value = m.frequency || '';
+        document.getElementById('mStart').value = m.start || '';
+        document.getElementById('mEnd').value = m.end || '';
+        document.getElementById('mDuration').value = m.duration || '';
+        document.getElementById('mDoctor').value = m.doctor || '';
+        document.getElementById('mInstruction').value = m.instruction || '';
+      }
+    } else {
+      document.getElementById('medModalTitle').textContent = 'Add Medicine';
+    }
+    openModal('medModal');
+  }
+
+  function saveMed() {
+    const name = document.getElementById('mName').value.trim();
+    const dosage = document.getElementById('mDosage').value.trim();
+    const frequency = document.getElementById('mFrequency').value.trim();
+    if (!name || !dosage || !frequency) { toast('Please fill name, dosage and frequency.', 'warning'); return; }
+    const id = document.getElementById('mId').value;
+    const rec = {
+      id: id || smpUid('MED'),
+      patientId: pid,
+      name,
+      strength: document.getElementById('mStrength').value.trim(),
+      form: document.getElementById('mForm').value.trim(),
+      dosage, frequency,
+      start: document.getElementById('mStart').value,
+      end: document.getElementById('mEnd').value,
+      duration: document.getElementById('mDuration').value.trim(),
+      doctor: document.getElementById('mDoctor').value.trim(),
+      instruction: document.getElementById('mInstruction').value.trim(),
+    };
+    DB.saveMedicine(rec);
+    DB.addActivity('Ayesha Rahman', 'Patient', (id ? 'Updated' : 'Added') + ' a medicine', rec.name);
+    closeModal('medModal');
+    toast('Medicine ' + (id ? 'updated' : 'added') + '.', 'success');
+    render();
+  }
+
+  function deleteMed(id) {
+    confirmAction({ title: 'Delete medicine?', text: 'This demo record will be removed.', danger: true, confirmText: 'Delete' }).then(ok => {
+      if (!ok) return;
+      DB.deleteMedicine(id);
+      toast('Medicine deleted.', 'success');
+      render();
+    });
+  }
+
+  document.getElementById('medSearch').addEventListener('input', e => { filterText = e.target.value; render(); });
+  render();
+</script>
+</body>
+</html>

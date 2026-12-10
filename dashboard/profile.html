@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — Smart Medicine Passport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-backdrop"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
+      <div class="page-title">Profile</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="Search..." /></div>
+      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <span class="avatar" data-user-initials>AR</span>
+    </header>
+    <main class="content">
+      <h1 style="font-size:1.4rem;margin-bottom:.25rem">My Profile</h1>
+      <p style="color:var(--muted);margin-bottom:1.5rem">Manage your personal information.</p>
+
+      <div class="dash-grid">
+        <div class="panel">
+          <div class="panel-head"><h3><i data-lucide="user" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Personal Details</h3></div>
+          <div class="panel-body">
+            <form id="profileForm" novalidate>
+              <div class="flex items-center gap-2 mb-3"><span class="avatar" style="width:64px;height:64px;font-size:1.3rem" id="profAvatar">AR</span><div><div style="font-weight:700;color:var(--navy)">Patient Account</div><div style="font-size:.8rem;color:var(--muted)" id="profId">SMP-2024-0042</div></div></div>
+              <div class="form-group"><label class="form-label">Full Name</label><input class="form-control" id="pName" required /></div>
+              <div class="form-group"><label class="form-label">Email</label><input class="form-control" type="email" id="pEmail" required /></div>
+              <div class="grid grid-2" style="gap:.9rem">
+                <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="pPhone" /></div>
+                <div class="form-group"><label class="form-label">Date of Birth</label><input class="form-control" type="date" id="pDob" /></div>
+              </div>
+              <div class="grid grid-2" style="gap:.9rem">
+                <div class="form-group"><label class="form-label">Blood Group</label><input class="form-control" id="pBlood" /></div>
+                <div class="form-group"><label class="form-label">Joined</label><input class="form-control" id="pJoined" disabled /></div>
+              </div>
+              <div class="form-group"><label class="form-label">Address</label><input class="form-control" id="pAddress" /></div>
+              <button type="submit" class="btn btn-teal"><i data-lucide="save"></i> Save Changes</button>
+            </form>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel mb-3">
+            <div class="panel-head"><h3><i data-lucide="settings" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Demo Settings</h3></div>
+            <div class="panel-body">
+              <p class="text-muted-2" style="font-size:.88rem">Reset all demo data back to its original state. Useful before a presentation.</p>
+              <button class="btn btn-ghost btn-block" id="resetBtn" style="color:var(--danger);border-color:rgba(217,83,79,.3)"><i data-lucide="rotate-ccw"></i> Reset Demo Data</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3><i data-lucide="info" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Account Type</h3></div>
+            <div class="panel-body">
+              <div class="flex items-center gap-2"><span class="badge">Patient</span><span class="badge gray">Demo Account</span></div>
+              <p class="text-muted-2" style="font-size:.85rem;margin:.75rem 0 0">This is a demonstration profile. No real medical or personal data is stored on any server.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script>
+  requireRole('patient');
+  mountSidebar('patient');
+  const pid = CURRENT_PATIENT_ID;
+
+  function fill() {
+    const p = DB.patient(pid) || {};
+    document.getElementById('pName').value = p.name || '';
+    document.getElementById('pEmail').value = p.email || '';
+    document.getElementById('pPhone').value = p.phone || '';
+    document.getElementById('pDob').value = p.dob || '';
+    document.getElementById('pBlood').value = p.blood || '';
+    document.getElementById('pJoined').value = p.joined || '';
+    document.getElementById('pAddress').value = p.address || '';
+    document.getElementById('profId').textContent = p.id || pid;
+    document.getElementById('profAvatar').textContent = initials(p.name || 'AR');
+  }
+
+  document.getElementById('profileForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('pName').value.trim();
+    const email = document.getElementById('pEmail').value.trim();
+    if (!name || !email) { toast('Name and email are required.', 'warning'); return; }
+    const list = DB.patients();
+    const idx = list.findIndex(p => p.id === pid);
+    if (idx >= 0) {
+      list[idx] = Object.assign(list[idx], {
+        name, email,
+        phone: document.getElementById('pPhone').value.trim(),
+        dob: document.getElementById('pDob').value,
+        blood: document.getElementById('pBlood').value.trim(),
+        address: document.getElementById('pAddress').value.trim(),
+      });
+      smpSet(SMK.PATIENTS, list);
+    }
+    const s = getSession();
+    if (s) { s.name = name; setSession(s); }
+    renderSessionUser();
+    document.getElementById('profAvatar').textContent = initials(name);
+    toast('Profile updated.', 'success');
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    confirmAction({ title: 'Reset all demo data?', text: 'This will restore the original sample data.', confirmText: 'Reset', danger: true }).then(ok => {
+      if (!ok) return;
+      DB.resetAll();
+      toast('Demo data reset.', 'success');
+      setTimeout(() => location.reload(), 700);
+    });
+  });
+
+  fill();
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My QR Code — Smart Medicine Passport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-backdrop"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
+      <div class="page-title">My QR Code</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="Search..." /></div>
+      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <span class="avatar" data-user-initials>AR</span>
+    </header>
+    <main class="content">
+      <h1 style="font-size:1.4rem;margin-bottom:.25rem">My Medicine Passport QR</h1>
+      <p style="color:var(--muted);margin-bottom:1.5rem">Present this code to an authorized partner pharmacy to share your records.</p>
+
+      <div class="dash-grid">
+        <div class="panel">
+          <div class="panel-head"><h3><i data-lucide="qr-code" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Your QR Code</h3></div>
+          <div class="panel-body">
+            <div class="qr-box" id="printArea">
+              <div class="flex items-center gap-2 mb-2" style="justify-content:center">
+                <span class="avatar">AR</span>
+                <div style="text-align:left"><div style="font-weight:700;color:var(--navy)" id="qrName">Ayesha Rahman</div><div style="font-size:.78rem;color:var(--muted)">Patient</div></div>
+              </div>
+              <div class="qr-canvas-wrap"><div id="qr-canvas"></div></div>
+              <div class="qr-id" id="qrId">SMP-2024-0042</div>
+              <div style="font-size:.78rem;color:var(--muted);margin-top:.75rem">Demo token only — no medical data encoded</div>
+            </div>
+            <div class="flex gap-2 mt-3" style="justify-content:center;flex-wrap:wrap">
+              <button class="btn btn-teal" id="downloadBtn"><i data-lucide="download"></i> Download QR</button>
+              <button class="btn btn-ghost" id="printBtn"><i data-lucide="printer"></i> Print</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel mb-3">
+            <div class="panel-head"><h3><i data-lucide="store" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> For Partner Pharmacies</h3></div>
+            <div class="panel-body">
+              <ul class="check-list" style="margin-top:0">
+                <li><i data-lucide="check-circle-2"></i> Open the Scan Patient QR screen in the pharmacy dashboard</li>
+                <li><i data-lucide="check-circle-2"></i> Scan or enter this patient's demo ID</li>
+                <li><i data-lucide="check-circle-2"></i> View authorized prescription and medicine records</li>
+                <li><i data-lucide="check-circle-2"></i> Every access is recorded in the history log</li>
+              </ul>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3><i data-lucide="shield-check" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Privacy Notice</h3></div>
+            <div class="panel-body">
+              <p class="text-muted-2" style="font-size:.88rem;margin:0">This QR code contains only a non-sensitive demo identifier. It does not contain your name, prescriptions, or any medical information. Records are shown only to authorized pharmacies in this demo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script>
+  requireRole('patient');
+  mountSidebar('patient');
+  const pid = CURRENT_PATIENT_ID;
+  const patient = DB.patient(pid);
+  const demoId = patient ? patient.id : pid;
+  const demoName = patient ? patient.name : 'Ayesha Rahman';
+
+  document.getElementById('qrId').textContent = demoId;
+  document.getElementById('qrName').textContent = demoName;
+
+  new QRCode(document.getElementById('qr-canvas'), {
+    text: 'SMP-DEMO:' + demoId,
+    width: 220, height: 220,
+    colorDark: '#193653', colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H,
+  });
+
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    const canvas = document.querySelector('#qr-canvas canvas');
+    if (!canvas) { toast('QR not ready yet.', 'warning'); return; }
+    const link = document.createElement('a');
+    link.download = 'medicine-passport-qr-' + demoId + '.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    toast('QR code downloaded.', 'success');
+  });
+
+  document.getElementById('printBtn').addEventListener('click', () => {
+    const canvas = document.querySelector('#qr-canvas canvas');
+    if (!canvas) return;
+    const dataUrl = canvas.toDataURL('image/png');
+    const w = window.open('', '_blank');
+    w.document.write('<html><head><title>Print QR</title><style>body{font-family:sans-serif;text-align:center;padding:40px}img{width:260px;height:260px}h2{margin:8px 0}p{color:#555}</style></head><body>' +
+      '<h2>' + demoName + '</h2><p>Smart Medicine Passport — ' + demoId + '</p>' +
+      '<img src="' + dataUrl + '" /><p>Demo token only. No medical data encoded.</p></body></html>');
+    w.document.close();
+    w.focus();
+    setTimeout(() => w.print(), 300);
+  });
+
+  refreshIcons();
+</script>
+</body>
+</html>

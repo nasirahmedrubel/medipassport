@@ -31,13 +31,15 @@ versity_assignment/
 ├── register.html
 ├── dashboard/
 │   ├── patient.html           # Patient dashboard shell
-│   ├── prescriptions.html     # My Prescriptions + upload
-│   ├── medicines.html         # My Medicines (CRUD)
+│   ├── prescriptions.html    # My Prescriptions list + detail
+│   ├── upload.html           # Upload Prescription (image/PDF preview)
+│   ├── medicines.html        # My Medicines (CRUD)
 │   ├── schedule.html          # Medicine Schedule & reminders
 │   ├── qr-code.html           # My QR Code
 │   ├── profile.html
 │   ├── pharmacy.html          # Pharmacy dashboard
 │   ├── scan.html              # QR Scanner
+│   ├── records.html           # Patient Records (accessed list)
 │   ├── patient-record.html    # Pharmacy-viewed patient record
 │   ├── access-history.html
 │   ├── pharmacy-profile.html

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Records — Smart Medicine Passport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-backdrop"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
+      <div class="page-title">Patient Records</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" id="recSearch" placeholder="Search patients..." /></div>
+      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <span class="avatar" data-user-initials>MP</span>
+    </header>
+    <main class="content">
+      <div class="flex justify-between items-center wrap mb-3" style="gap:1rem">
+        <div><h1 style="font-size:1.4rem;margin-bottom:.25rem">Patient Records</h1><p style="color:var(--muted);margin:0">Patients you have accessed through QR scanning.</p></div>
+        <a href="scan.html" class="btn btn-teal"><i data-lucide="scan-line"></i> Scan New Patient</a>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Accessed Patients <span class="badge gray" id="recCount">0</span></h3></div>
+        <div class="panel-body tight">
+          <div class="table-wrap" style="border:none;border-radius:0">
+            <table class="data-table">
+              <thead><tr><th>Patient</th><th>Demo ID</th><th>Blood</th><th>Last Access</th><th style="text-align:right">Action</th></tr></thead>
+              <tbody id="recTable"></tbody>
+            </table>
+          </div>
+          <div id="recEmpty" class="hidden"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script>
+  requireRole('pharmacy');
+  mountSidebar('pharmacy');
+  let filterText = '';
+
+  function render() {
+    const scans = DB.scans();
+    // unique patients by id
+    const map = new Map();
+    scans.forEach(s => { if (!map.has(s.patientId)) map.set(s.patientId, s); });
+    let patients = Array.from(map.values()).map(s => DB.patient(s.patientId)).filter(Boolean);
+    if (filterText) patients = patients.filter(p => (p.name + ' ' + p.id).toLowerCase().includes(filterText.toLowerCase()));
+
+    document.getElementById('recCount').textContent = patients.length;
+    const tbody = document.getElementById('recTable');
+    const empty = document.getElementById('recEmpty');
+    if (!patients.length) {
+      tbody.innerHTML = ''; empty.classList.remove('hidden');
+      empty.innerHTML = '<div class="empty-state"><div class="es-icon"><i data-lucide="folder-open"></i></div><h3>No patient records</h3><p>Scan a patient QR code to build your access list.</p><a href="scan.html" class="btn btn-teal btn-sm mt-2">Scan Patient</a></div>';
+      refreshIcons(); return;
+    }
+    empty.classList.add('hidden');
+    tbody.innerHTML = patients.map(p => {
+      const scan = map.get(p.id);
+      return '<tr>' +
+        '<td><div class="flex items-center gap-2"><span class="avatar" style="width:36px;height:36px;font-size:.8rem">' + initials(p.name) + '</span><div style="font-weight:700;color:var(--navy)">' + escapeHtml(p.name) + '</div></div></td>' +
+        '<td>' + p.id + '</td>' +
+        '<td>' + escapeHtml(p.blood || '—') + '</td>' +
+        '<td>' + escapeHtml(scan.time || '—') + '</td>' +
+        '<td style="text-align:right"><a href="patient-record.html?id=' + encodeURIComponent(p.id) + '" class="btn btn-ghost btn-sm">View Record</a></td>' +
+      '</tr>';
+    }).join('');
+    refreshIcons();
+  }
+
+  document.getElementById('recSearch').addEventListener('input', e => { filterText = e.target.value; render(); });
+  render();
+</script>
+</body>
+</html>

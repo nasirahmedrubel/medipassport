@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Prescriptions — Smart Medicine Passport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-backdrop"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
+      <div class="page-title">My Prescriptions</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" id="prxSearch" placeholder="Search prescriptions..." /></div>
+      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <span class="avatar" data-user-initials>AR</span>
+    </header>
+    <main class="content">
+      <div class="flex justify-between items-center wrap mb-3" style="gap:1rem">
+        <div>
+          <h1 style="font-size:1.4rem;margin-bottom:.25rem">My Prescriptions</h1>
+          <p style="color:var(--muted);margin:0">All your stored prescriptions in one place.</p>
+        </div>
+        <a href="upload.html" class="btn btn-teal"><i data-lucide="plus"></i> Upload Prescription</a>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>All Prescriptions <span class="badge gray" id="prxCount">0</span></h3>
+          <div class="panel-tools">
+            <select class="form-select" id="prxFilter" style="width:auto;padding:.5rem .9rem;font-size:.85rem">
+              <option value="all">All Status</option>
+              <option value="Active">Active</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div class="panel-body tight">
+          <div class="table-wrap" style="border:none;border-radius:0">
+            <table class="data-table">
+              <thead><tr><th>Prescription</th><th>Doctor</th><th>Date</th><th>Status</th><th style="text-align:right">Actions</th></tr></thead>
+              <tbody id="prxTable"></tbody>
+            </table>
+          </div>
+          <div id="prxEmpty" class="hidden"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Detail modal -->
+<div id="prxModal" class="modal-mask hidden">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Prescription Details</h3><button class="icon-btn" onclick="closeModal('prxModal')"><i data-lucide="x"></i></button></div>
+    <div class="modal-body" id="prxModalBody"></div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('prxModal')">Close</button></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script>
+  requireRole('patient');
+  mountSidebar('patient');
+  const pid = CURRENT_PATIENT_ID;
+  let filterText = '';
+  let filterStatus = 'all';
+
+  function render() {
+    let list = DB.patientPrescriptions(pid);
+    if (filterStatus !== 'all') list = list.filter(p => p.status === filterStatus);
+    if (filterText) list = list.filter(p => (p.title + ' ' + p.doctor + ' ' + p.hospital).toLowerCase().includes(filterText.toLowerCase()));
+    document.getElementById('prxCount').textContent = list.length;
+
+    const tbody = document.getElementById('prxTable');
+    const empty = document.getElementById('prxEmpty');
+    if (!list.length) {
+      tbody.innerHTML = '';
+      empty.classList.remove('hidden');
+      empty.innerHTML = '<div class="empty-state"><div class="es-icon"><i data-lucide="file-x"></i></div><h3>No prescriptions found</h3><p>Try changing the filter or upload a new prescription.</p><a href="upload.html" class="btn btn-teal btn-sm mt-2">Upload Prescription</a></div>';
+      refreshIcons();
+      return;
+    }
+    empty.classList.add('hidden');
+    tbody.innerHTML = list.map(p =>
+      '<tr>' +
+        '<td><div class="flex items-center gap-2"><span class="icon-badge" style="margin:0;width:38px;height:38px;border-radius:10px"><i data-lucide="file-text"></i></span><div><div style="font-weight:700;color:var(--navy)">' + escapeHtml(p.title) + '</div><div style="font-size:.78rem;color:var(--muted)">' + p.id + '</div></div></div></td>' +
+        '<td>' + escapeHtml(p.doctor) + '<div style="font-size:.78rem;color:var(--muted)">' + escapeHtml(p.hospital) + '</div></td>' +
+        '<td>' + fmtDate(p.date) + '</td>' +
+        '<td><span class="badge ' + (p.status === 'Active' ? '' : 'gray') + '">' + p.status + '</span></td>' +
+        '<td style="text-align:right"><button class="btn btn-ghost btn-sm" onclick="viewPrx(\'' + p.id + '\')">View</button> <button class="btn btn-ghost btn-sm" onclick="deletePrx(\'' + p.id + '\')" style="color:var(--danger)">Delete</button></td>' +
+      '</tr>'
+    ).join('');
+    refreshIcons();
+  }
+
+  function viewPrx(id) {
+    const p = DB.prescription(id);
+    if (!p) return;
+    const meds = (p.medicines || []).map(mid => DB.medicine(mid)).filter(Boolean);
+    const medHtml = meds.length ? meds.map(m =>
+      '<div class="list-row" style="padding:.7rem 0"><span class="icon-badge teal" style="margin:0;width:36px;height:36px;border-radius:9px;background:var(--teal-050);color:var(--teal)"><i data-lucide="pill"></i></span><div class="info"><div class="t1">' + escapeHtml(m.name) + ' ' + escapeHtml(m.strength) + '</div><div class="t2">' + escapeHtml(m.dosage) + ' · ' + escapeHtml(m.frequency) + '</div></div></div>'
+    ).join('') : '<p class="text-muted-2" style="font-size:.85rem">No medicines linked.</p>';
+    document.getElementById('prxModalBody').innerHTML =
+      '<div class="flex justify-between items-center mb-2"><h3 style="margin:0">' + escapeHtml(p.title) + '</h3><span class="badge ' + (p.status === 'Active' ? '' : 'gray') + '">' + p.status + '</span></div>' +
+      '<div class="grid grid-2" style="gap:.75rem;margin-bottom:1rem">' +
+        '<div><div style="font-size:.75rem;color:var(--muted)">Doctor</div><div style="font-weight:600">' + escapeHtml(p.doctor) + '</div></div>' +
+        '<div><div style="font-size:.75rem;color:var(--muted)">Hospital</div><div style="font-weight:600">' + escapeHtml(p.hospital) + '</div></div>' +
+        '<div><div style="font-size:.75rem;color:var(--muted)">Date</div><div style="font-weight:600">' + fmtDate(p.date) + '</div></div>' +
+        '<div><div style="font-size:.75rem;color:var(--muted)">Prescription ID</div><div style="font-weight:600">' + p.id + '</div></div>' +
+      '</div>' +
+      '<div class="divider"></div>' +
+      '<div style="font-size:.78rem;color:var(--muted);margin-bottom:.5rem">NOTES FROM DOCTOR</div>' +
+      '<p style="background:var(--bg);padding:.8rem 1rem;border-radius:10px;font-size:.9rem">' + escapeHtml(p.notes || '—') + '</p>' +
+      '<div style="font-size:.78rem;color:var(--muted);margin:1rem 0 .5rem">LINKED MEDICINES</div>' + medHtml +
+      '<div class="demo-note" style="margin-top:1rem"><i data-lucide="info" style="width:14px;height:14px;vertical-align:middle"></i> Demo data only. Not medically verified.</div>';
+    openModal('prxModal');
+    refreshIcons();
+  }
+
+  function deletePrx(id) {
+    confirmAction({ title: 'Delete prescription?', text: 'This demo record will be removed permanently.', danger: true, confirmText: 'Delete' }).then(ok => {
+      if (!ok) return;
+      DB.deletePrescription(id);
+      DB.addActivity('Ayesha Rahman', 'Patient', 'Deleted a prescription', id);
+      toast('Prescription deleted.', 'success');
+      render();
+    });
+  }
+
+  document.getElementById('prxSearch').addEventListener('input', e => { filterText = e.target.value; render(); });
+  document.getElementById('prxFilter').addEventListener('change', e => { filterStatus = e.target.value; render(); });
+
+  render();
+</script>
+</body>
+</html>

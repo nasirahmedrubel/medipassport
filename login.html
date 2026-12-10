@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Smart Medicine Passport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/theme.css" />
+</head>
+<body>
+<div class="auth-wrap">
+  <!-- Left brand panel -->
+  <aside class="auth-side">
+    <a class="brand" href="index.html"><span class="logo-mark"><i data-lucide="shield-plus"></i></span> Smart Medicine Passport</a>
+    <div>
+      <h2>Welcome back to smarter healthcare.</h2>
+      <p>Your prescriptions, medicines and reminders — safe, organized and always within reach.</p>
+      <div class="auth-feature"><i data-lucide="shield-check"></i> Secure demo authentication</div>
+      <div class="auth-feature"><i data-lucide="bell-ring"></i> Never miss a medicine</div>
+      <div class="auth-feature"><i data-lucide="qr-code"></i> Instant QR sharing</div>
+    </div>
+    <p style="font-size:.8rem;position:relative;z-index:1">© 2024 Smart Medicine Passport — University Demo</p>
+  </aside>
+
+  <!-- Right form -->
+  <main class="auth-main">
+    <div class="auth-card">
+      <h2>Sign in to your account</h2>
+      <p style="color:var(--muted);font-size:.92rem;margin-bottom:1.5rem">Choose your role, then use the demo credentials.</p>
+
+      <div class="role-tabs" id="roleTabs">
+        <button type="button" class="role-tab active" data-role="patient"><i data-lucide="user"></i> Patient</button>
+        <button type="button" class="role-tab" data-role="pharmacy"><i data-lucide="store"></i> Pharmacy</button>
+        <button type="button" class="role-tab" data-role="admin"><i data-lucide="shield"></i> Admin</button>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-control" type="email" id="email" name="email" value="patient@demo.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-group">
+            <input class="form-control" type="password" id="password" name="password" value="password123" required />
+            <button type="button" class="toggle-pass" id="togglePass" aria-label="Show password"><i data-lucide="eye"></i></button>
+          </div>
+        </div>
+        <div class="flex justify-between items-center mb-2">
+          <label class="flex items-center gap-1" style="font-size:.85rem;color:var(--muted)"><input type="checkbox" id="remember" checked /> Remember me</label>
+          <a href="#" style="font-size:.85rem" onclick="event.preventDefault();toast('Demo only — password reset is not available.','info')">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-teal btn-block btn-lg">Sign In</button>
+      </form>
+
+      <div class="demo-note">
+        <strong><i data-lucide="key-round" style="width:14px;height:14px;vertical-align:middle"></i> Demo Credentials</strong><br />
+        Patient: <code>patient@demo.com</code> · Pharmacy: <code>pharmacy@demo.com</code> · Admin: <code>admin@demo.com</code><br />
+        Password (all): <code>password123</code>
+      </div>
+
+      <div class="auth-switch">Don't have an account? <a href="register.html">Create one</a></div>
+    </div>
+  </main>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  const roleEmail = { patient: 'patient@demo.com', pharmacy: 'pharmacy@demo.com', admin: 'admin@demo.com' };
+  let activeRole = 'patient';
+
+  document.querySelectorAll('.role-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      activeRole = tab.dataset.role;
+      document.getElementById('email').value = roleEmail[activeRole];
+    });
+  });
+
+  document.getElementById('togglePass').addEventListener('click', () => {
+    const p = document.getElementById('password');
+    p.type = p.type === 'password' ? 'text' : 'password';
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    if (!email || !password) { toast('Please enter email and password.', 'warning'); return; }
+    const res = loginUser(email, password);
+    if (!res.ok) { toast(res.message, 'error'); return; }
+    toast('Welcome back, ' + res.session.name + '!', 'success');
+    setTimeout(() => {
+      location.href = 'dashboard/' + ROLE_HOME[res.session.role];
+    }, 700);
+  });
+
+  // If already logged in, offer to continue
+  const s = getSession();
+  if (s) {
+    toast('You are signed in as ' + s.name + '.', 'info');
+  }
+  refreshIcons();
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Prescription — Smart Medicine Passport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-backdrop"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
+      <div class="page-title">Upload Prescription</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="Search..." /></div>
+      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <span class="avatar" data-user-initials>AR</span>
+    </header>
+    <main class="content">
+      <h1 style="font-size:1.4rem;margin-bottom:.25rem">Upload a Prescription</h1>
+      <p style="color:var(--muted);margin-bottom:1.5rem">Add a photo or PDF of your prescription. Demo only — files are not uploaded anywhere.</p>
+
+      <div class="dash-grid">
+        <div class="panel">
+          <div class="panel-head"><h3><i data-lucide="upload" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Prescription File</h3></div>
+          <div class="panel-body">
+            <div class="dropzone" id="dropzone">
+              <input type="file" id="fileInput" accept="image/*,.pdf" hidden />
+              <i data-lucide="cloud-upload"></i>
+              <div class="dz-title">Click to upload or drag &amp; drop</div>
+              <div class="dz-sub">PNG, JPG or PDF up to 5 MB</div>
+            </div>
+            <div id="filePreview"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3><i data-lucide="file-edit" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Details</h3></div>
+          <div class="panel-body">
+            <form id="uploadForm" novalidate>
+              <div class="form-group"><label class="form-label">Prescription Title</label><input class="form-control" id="uTitle" placeholder="e.g. Fever Treatment" required /></div>
+              <div class="form-group"><label class="form-label">Doctor Name</label><input class="form-control" id="uDoctor" placeholder="e.g. Dr. Mahmud Karim" required /></div>
+              <div class="form-group"><label class="form-label">Hospital / Clinic</label><input class="form-control" id="uHospital" placeholder="e.g. Dhaka Medical College" /></div>
+              <div class="form-group"><label class="form-label">Date</label><input class="form-control" type="date" id="uDate" required /></div>
+              <div class="form-group"><label class="form-label">Notes / Instructions</label><textarea class="form-control" id="uNotes" placeholder="Any instructions from your doctor..."></textarea></div>
+              <button type="submit" class="btn btn-teal btn-block"><i data-lucide="save"></i> Save Prescription</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="demo-note" style="margin-top:1.25rem"><i data-lucide="shield-alert" style="width:14px;height:14px;vertical-align:middle"></i> This demo does not perform OCR or medical verification. Uploaded files are not stored or sent anywhere.</div>
+    </main>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script>
+  requireRole('patient');
+  mountSidebar('patient');
+  const pid = CURRENT_PATIENT_ID;
+  let selectedFile = null;
+
+  document.getElementById('uDate').value = new Date().toISOString().slice(0, 10);
+
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('fileInput');
+
+  dropzone.addEventListener('click', () => fileInput.click());
+  dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+  dropzone.addEventListener('drop', e => {
+    e.preventDefault(); dropzone.classList.remove('drag');
+    if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', e => { if (e.target.files.length) handleFile(e.target.files[0]); });
+
+  function humanSize(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / 1048576).toFixed(2) + ' MB';
+  }
+
+  function handleFile(file) {
+    if (file.size > 5 * 1024 * 1024) { toast('File is larger than 5 MB.', 'error'); return; }
+    const isImg = file.type.startsWith('image/');
+    const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+    if (!isImg && !isPdf) { toast('Please upload an image or PDF.', 'warning'); return; }
+    selectedFile = file;
+    const preview = document.getElementById('filePreview');
+    if (isImg) {
+      const url = URL.createObjectURL(file);
+      preview.innerHTML = '<div class="file-preview"><img class="thumb" src="' + url + '" alt="preview" /><div class="fp-info"><div class="fp-name">' + escapeHtml(file.name) + '</div><div class="fp-size">' + humanSize(file.size) + ' · Image</div></div><button class="icon-btn" id="removeFile"><i data-lucide="trash-2"></i></button></div>';
+    } else {
+      preview.innerHTML = '<div class="file-preview"><span class="thumb"><i data-lucide="file-text"></i></span><div class="fp-info"><div class="fp-name">' + escapeHtml(file.name) + '</div><div class="fp-size">' + humanSize(file.size) + ' · PDF Document</div></div><button class="icon-btn" id="removeFile"><i data-lucide="trash-2"></i></button></div>';
+    }
+    document.getElementById('removeFile').addEventListener('click', () => { selectedFile = null; preview.innerHTML = ''; fileInput.value = ''; });
+    refreshIcons();
+  }
+
+  document.getElementById('uploadForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const title = document.getElementById('uTitle').value.trim();
+    const doctor = document.getElementById('uDoctor').value.trim();
+    const hospital = document.getElementById('uHospital').value.trim();
+    const date = document.getElementById('uDate').value;
+    const notes = document.getElementById('uNotes').value.trim();
+    if (!title || !doctor || !date) { toast('Please fill title, doctor and date.', 'warning'); return; }
+    if (!selectedFile) { toast('Please attach a prescription file.', 'warning'); return; }
+
+    const rec = {
+      id: smpUid('PRX'),
+      patientId: pid,
+      title, doctor,
+      hospital: hospital || '—',
+      date, status: 'Active',
+      notes: notes || 'No additional notes.',
+      medicines: [],
+      fileName: selectedFile.name,
+      fileType: selectedFile.type,
+    };
+    DB.addPrescription(rec);
+    DB.addActivity('Ayesha Rahman', 'Patient', 'Uploaded a new prescription', rec.id);
+    Swal.fire({ icon: 'success', title: 'Prescription saved!', text: 'Your demo prescription has been added.', confirmButtonColor: '#15958e' })
+      .then(() => { location.href = 'prescriptions.html'; });
+  });
+  refreshIcons();
+</script>
+</body>
+</html>

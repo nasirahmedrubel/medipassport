@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medicine Schedule — Smart Medicine Passport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-backdrop"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
+      <div class="page-title">Medicine Schedule</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="Search..." /></div>
+      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <span class="avatar" data-user-initials>AR</span>
+    </header>
+    <main class="content">
+      <div class="flex justify-between items-center wrap mb-3" style="gap:1rem">
+        <div>
+          <h1 style="font-size:1.4rem;margin-bottom:.25rem">Today's Schedule</h1>
+          <p style="color:var(--muted);margin:0" id="todayDate">Friday, 09 May 2024</p>
+        </div>
+        <button class="btn btn-ghost" id="notifyBtn"><i data-lucide="bell-ring"></i> Enable Notifications</button>
+      </div>
+
+      <div class="stat-grid" id="schedStats"></div>
+
+      <div class="dash-grid">
+        <div class="panel">
+          <div class="panel-head"><h3><i data-lucide="calendar-clock" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Doses by Time of Day</h3></div>
+          <div class="panel-body" id="scheduleBody"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3><i data-lucide="bell" style="width:18px;height:18px;vertical-align:middle;color:var(--accent-600)"></i> Upcoming Reminders</h3></div>
+          <div class="panel-body" id="remindersBody"></div>
+        </div>
+      </div>
+      <div class="demo-note" style="margin-top:1.25rem"><i data-lucide="info" style="width:14px;height:14px;vertical-align:middle"></i> This is a demonstration. Reminders are not real medical notifications and should not replace professional advice.</div>
+    </main>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script>
+  requireRole('patient');
+  mountSidebar('patient');
+  const pid = CURRENT_PATIENT_ID;
+  const TODAY = '2024-05-09';
+
+  function render() {
+    const reminders = DB.patientReminders(pid);
+    const today = reminders.filter(r => r.date === TODAY);
+    const pending = today.filter(r => r.status !== 'taken').length;
+    const taken = today.filter(r => r.status === 'taken').length;
+
+    document.getElementById('schedStats').innerHTML =
+      '<div class="stat-card"><div class="top"><span class="stat-icon navy"><i data-lucide="list-checks"></i></span></div><div class="num">' + today.length + '</div><div class="lbl">Today\'s Doses</div></div>' +
+      '<div class="stat-card"><div class="top"><span class="stat-icon teal"><i data-lucide="check-circle-2"></i></span></div><div class="num">' + taken + '</div><div class="lbl">Taken</div></div>' +
+      '<div class="stat-card"><div class="top"><span class="stat-icon accent"><i data-lucide="clock"></i></span></div><div class="num">' + pending + '</div><div class="lbl">Pending</div></div>' +
+      '<div class="stat-card"><div class="top"><span class="stat-icon blue"><i data-lucide="calendar-days"></i></span></div><div class="num">' + reminders.length + '</div><div class="lbl">Total Reminders</div></div>';
+
+    const slots = ['Morning', 'Afternoon', 'Evening'];
+    const icons = { Morning: 'sunrise', Afternoon: 'sun', Evening: 'moon' };
+    document.getElementById('scheduleBody').innerHTML = slots.map(slot => {
+      const items = today.filter(r => r.slot === slot);
+      return '<div class="sched-group"><h4><i data-lucide="' + icons[slot] + '" style="width:14px;height:14px;vertical-align:middle"></i> ' + slot + '</h4>' +
+        (items.length ? items.map(r =>
+          '<div class="sched-item ' + (r.status === 'taken' ? 'taken' : '') + '">' +
+            '<span class="sched-time">' + r.time + '</span>' +
+            '<div class="sched-med"><div class="name">' + escapeHtml(r.medicine) + '</div><div class="desc">' + escapeHtml(r.dose) + '</div></div>' +
+            (r.status === 'taken'
+              ? '<span class="badge" style="gap:.35rem"><i data-lucide="check" style="width:13px;height:13px"></i> Taken</span>'
+              : '<button class="btn btn-teal btn-sm" onclick="markTaken(\'' + r.id + '\')"><i data-lucide="check"></i> Mark Taken</button>') +
+          '</div>'
+        ).join('') : '<p style="font-size:.85rem;color:var(--muted);padding:.25rem 0">No doses scheduled.</p>') +
+      '</div>';
+    }).join('');
+
+    // Reminders list
+    const upcoming = reminders.slice().sort((a, b) => (a.date > b.date ? 1 : -1));
+    document.getElementById('remindersBody').innerHTML = upcoming.map(r =>
+      '<div class="list-row">' +
+        '<span class="icon-badge ' + (r.status === 'taken' ? '' : 'accent') + '" style="margin:0;width:40px;height:40px;border-radius:11px;background:' + (r.status === 'taken' ? 'var(--teal-050)' : 'rgba(242,166,90,.16)') + ';color:' + (r.status === 'taken' ? 'var(--teal)' : 'var(--accent-600)') + '"><i data-lucide="' + (r.status === 'taken' ? 'check-circle-2' : 'bell') + '"></i></span>' +
+        '<div class="info"><div class="t1">' + escapeHtml(r.medicine) + '</div><div class="t2">' + r.slot + ' · ' + r.time + ' · ' + fmtDate(r.date) + '</div></div>' +
+        '<span class="badge ' + (r.status === 'taken' ? '' : 'accent') + '">' + (r.status === 'taken' ? 'Taken' : 'Pending') + '</span>' +
+      '</div>'
+    ).join('') || '<p class="text-muted-2" style="font-size:.85rem">No reminders.</p>';
+
+    refreshIcons();
+  }
+
+  function markTaken(id) {
+    DB.setReminderStatus(id, 'taken');
+    DB.addActivity('Ayesha Rahman', 'Patient', 'Marked a medicine as taken', id);
+    toast('Marked as taken. Well done!', 'success');
+    render();
+  }
+
+  // Notification permission
+  const notifyBtn = document.getElementById('notifyBtn');
+  notifyBtn.addEventListener('click', () => {
+    if (!('Notification' in window)) { toast('Browser notifications are not supported.', 'warning'); return; }
+    if (Notification.permission === 'granted') {
+      new Notification('Smart Medicine Passport', { body: 'Reminders are enabled (demo).' });
+      toast('Demo notification sent.', 'success');
+      return;
+    }
+    Notification.requestPermission().then(perm => {
+      if (perm === 'granted') {
+        toast('Notifications enabled.', 'success');
+        new Notification('Smart Medicine Passport', { body: 'You will now receive demo reminders.' });
+      } else {
+        toast('Notifications not granted. In-app reminders will be used.', 'info');
+      }
+    });
+  });
+
+  render();
+</script>
+</body>
+</html>

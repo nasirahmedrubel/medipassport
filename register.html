@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — Smart Medicine Passport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/theme.css" />
+</head>
+<body>
+<div class="auth-wrap">
+  <aside class="auth-side">
+    <a class="brand" href="index.html"><span class="logo-mark"><i data-lucide="shield-plus"></i></span> Smart Medicine Passport</a>
+    <div>
+      <h2>Start your health journey today.</h2>
+      <p>Create a free demo account and bring all your prescriptions, medicines and reminders together.</p>
+      <div class="auth-feature"><i data-lucide="check-circle-2"></i> Free demo account</div>
+      <div class="auth-feature"><i data-lucide="check-circle-2"></i> Store unlimited prescriptions</div>
+      <div class="auth-feature"><i data-lucide="check-circle-2"></i> Share securely via QR</div>
+    </div>
+    <p style="font-size:.8rem;position:relative;z-index:1">© 2024 Smart Medicine Passport — University Demo</p>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <h2>Create your account</h2>
+      <p style="color:var(--muted);font-size:.92rem;margin-bottom:1.5rem">This is a demo — no real account is created.</p>
+
+      <div class="role-tabs" id="regRoleTabs">
+        <button type="button" class="role-tab active" data-role="patient"><i data-lucide="user"></i> Patient</button>
+        <button type="button" class="role-tab" data-role="pharmacy"><i data-lucide="store"></i> Pharmacy</button>
+      </div>
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-control" id="rname" placeholder="Your full name" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-control" type="email" id="remail" placeholder="you@example.com" required />
+        </div>
+        <div class="grid grid-2" style="gap:.9rem">
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input class="form-control" id="rphone" placeholder="+880 1700-000000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input class="form-control" type="password" id="rpass" placeholder="Min 6 characters" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="flex items-center gap-1" style="font-size:.85rem;color:var(--muted)"><input type="checkbox" id="terms" /> I agree to the demo terms &amp; privacy notice</label>
+        </div>
+        <button type="submit" class="btn btn-teal btn-block btn-lg">Create Account</button>
+      </form>
+
+      <div class="demo-note"><i data-lucide="info" style="width:14px;height:14px;vertical-align:middle"></i> Registration is simulated. Use the demo logins on the <a href="login.html">login page</a> to explore the dashboards.</div>
+
+      <div class="auth-switch">Already have an account? <a href="login.html">Sign in</a></div>
+    </div>
+  </main>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  let regRole = 'patient';
+  document.querySelectorAll('#regRoleTabs .role-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('#regRoleTabs .role-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      regRole = tab.dataset.role;
+    });
+  });
+
+  document.getElementById('registerForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('rname').value.trim();
+    const email = document.getElementById('remail').value.trim();
+    const pass = document.getElementById('rpass').value;
+    const terms = document.getElementById('terms').checked;
+    if (!name || !email || !pass) { toast('Please fill in all required fields.', 'warning'); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('Please enter a valid email address.', 'error'); return; }
+    if (pass.length < 6) { toast('Password must be at least 6 characters.', 'error'); return; }
+    if (!terms) { toast('Please accept the demo terms to continue.', 'warning'); return; }
+    Swal.fire({
+      icon: 'success',
+      title: 'Account created!',
+      html: 'Welcome, <strong>' + name.replace(/[<>&]/g,'') + '</strong>.<br>This is a demo — please sign in with the demo credentials.',
+      confirmButtonText: 'Go to Login',
+      confirmButtonColor: '#15958e',
+    }).then(() => { location.href = 'login.html'; });
+  });
+  refreshIcons();
+</script>
+</body>
+</html>

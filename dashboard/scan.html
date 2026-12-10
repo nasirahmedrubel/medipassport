@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scan Patient QR — Smart Medicine Passport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-backdrop"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
+      <div class="page-title">Scan Patient QR</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="Search..." /></div>
+      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <span class="avatar" data-user-initials>MP</span>
+    </header>
+    <main class="content">
+      <h1 style="font-size:1.4rem;margin-bottom:.25rem">Scan Patient QR Code</h1>
+      <p style="color:var(--muted);margin-bottom:1.5rem">Use your camera or the demo options below to access a patient's shared records.</p>
+
+      <div class="dash-grid">
+        <div class="panel">
+          <div class="panel-head"><h3><i data-lucide="camera" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Camera Scanner</h3></div>
+          <div class="panel-body center">
+            <div class="scanner-frame" id="scannerFrame">
+              <div class="scan-line"></div>
+              <span class="scanner-corner tl"></span><span class="scanner-corner tr"></span>
+              <span class="scanner-corner bl"></span><span class="scanner-corner br"></span>
+              <div class="scanner-idle" id="scannerIdle">
+                <i data-lucide="scan-qr-code"></i>
+                <div>Camera is off</div>
+                <div style="font-size:.78rem;margin-top:.35rem">Click "Start Camera" to begin</div>
+              </div>
+              <div id="qr-reader" style="width:100%"></div>
+            </div>
+            <div class="flex gap-2 mt-3" style="justify-content:center;flex-wrap:wrap">
+              <button class="btn btn-teal" id="startCam"><i data-lucide="camera"></i> Start Camera</button>
+              <button class="btn btn-ghost hidden" id="stopCam"><i data-lucide="camera-off"></i> Stop Camera</button>
+            </div>
+            <p class="text-muted-2" style="font-size:.78rem;margin-top:.75rem">Camera scanning requires permission. If unavailable, use the demo options.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel mb-3">
+            <div class="panel-head"><h3><i data-lucide="flask-conical" style="width:18px;height:18px;vertical-align:middle;color:var(--accent-600)"></i> Demo Scan</h3></div>
+            <div class="panel-body">
+              <p class="text-muted-2" style="font-size:.88rem">No camera? Simulate a scan of the sample patient QR code.</p>
+              <button class="btn btn-accent btn-block mb-2" id="sampleScan"><i data-lucide="qr-code"></i> Scan Sample Patient QR</button>
+              <div class="form-group mb-2">
+                <label class="form-label">Or enter Patient Demo ID</label>
+                <input class="form-control" id="manualId" placeholder="e.g. SMP-2024-0042" />
+              </div>
+              <button class="btn btn-ghost btn-block" id="manualScan"><i data-lucide="search"></i> Lookup Patient</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3><i data-lucide="info" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Demo Notice</h3></div>
+            <div class="panel-body"><p class="text-muted-2" style="font-size:.85rem;margin:0">This scanner is part of a demonstration. No real patient database or external verification service exists. All records shown are fictional sample data.</p></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/layout.js"></script>
+<script>
+  requireRole('pharmacy');
+  mountSidebar('pharmacy');
+
+  const SAMPLE_ID = 'SMP-2024-0042';
+  let html5Qr = null;
+
+  function goToRecord(patientId) {
+    const p = DB.patient(patientId);
+    if (!p) { toast('No demo patient found for ID: ' + patientId, 'error'); return; }
+    // log scan
+    DB.addScan({ id: smpUid('SCN'), patientId: p.id, patient: p.name, pharmacy: 'MediCare Pharmacy', time: new Date().toISOString().slice(0,16).replace('T',' '), result: 'Success' });
+    DB.addActivity('MediCare Pharmacy', 'Pharmacy', 'Accessed patient record via QR', p.id);
+    toast('Patient found: ' + p.name, 'success');
+    setTimeout(() => { location.href = 'patient-record.html?id=' + encodeURIComponent(p.id); }, 700);
+  }
+
+  function parseScan(text) {
+    // supports "SMP-DEMO:SMP-2024-0042" or plain id
+    const cleaned = String(text).trim();
+    const id = cleaned.includes(':') ? cleaned.split(':').pop() : cleaned;
+    return id.trim();
+  }
+
+  document.getElementById('sampleScan').addEventListener('click', () => {
+    Swal.fire({ title: 'Scanning sample QR...', html: 'Simulating secure scan of sample patient.', timer: 1100, timerProgressBar: true, didOpen: () => Swal.showLoading(), showConfirmButton: false })
+      .then(() => goToRecord(SAMPLE_ID));
+  });
+
+  document.getElementById('manualScan').addEventListener('click', () => {
+    const val = document.getElementById('manualId').value.trim();
+    if (!val) { toast('Enter a demo patient ID first.', 'warning'); return; }
+    goToRecord(parseScan(val));
+  });
+
+  document.getElementById('startCam').addEventListener('click', async () => {
+    if (!window.Html5Qrcode) { toast('Camera library unavailable. Use demo scan.', 'warning'); return; }
+    if (html5Qr) return;
+    document.getElementById('scannerIdle').style.display = 'none';
+    html5Qr = new Html5Qrcode('qr-reader', { formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE], verbose: false });
+    try {
+      await html5Qr.start(
+        { facingMode: 'environment' },
+        { fps: 10, qrbox: { width: 220, height: 220 } },
+        (decodedText) => {
+          stopCam();
+          goToRecord(parseScan(decodedText));
+        },
+        () => {}
+      );
+      document.getElementById('startCam').classList.add('hidden');
+      document.getElementById('stopCam').classList.remove('hidden');
+      toast('Camera started. Point at a QR code.', 'info');
+    } catch (err) {
+      document.getElementById('scannerIdle').style.display = 'flex';
+      toast('Camera unavailable. Please use demo scan.', 'warning');
+      html5Qr = null;
+    }
+  });
+
+  function stopCam() {
+    if (html5Qr) {
+      html5Qr.stop().then(() => { html5Qr.clear(); html5Qr = null; }).catch(() => { html5Qr = null; });
+    }
+    document.getElementById('startCam').classList.remove('hidden');
+    document.getElementById('stopCam').classList.add('hidden');
+    document.getElementById('scannerIdle').style.display = 'flex';
+  }
+  document.getElementById('stopCam').addEventListener('click', stopCam);
+
+  refreshIcons();
+</script>
+</body>
+</html>
