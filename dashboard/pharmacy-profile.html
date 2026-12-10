@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pharmacy Profile — Smart Medicine Passport</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>ফার্মেসি প্রোফাইল — স্মার্ট মেডিসিন পাসপোর্ট</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/theme.css" />
   <link rel="stylesheet" href="../assets/css/dashboard.css" />
 </head>
@@ -14,45 +14,45 @@
   <div class="sidebar-backdrop"></div>
   <div class="main">
     <header class="topbar">
-      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
-      <div class="page-title">Pharmacy Profile</div>
-      <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="Search..." /></div>
-      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <button class="icon-btn menu-toggle" aria-label="মেনু"><i data-lucide="menu"></i></button>
+      <div class="page-title">ফার্মেসি প্রোফাইল</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="খুঁজুন..." /></div>
+      <button class="icon-btn" aria-label="নোটিফিকেশন"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
       <span class="avatar" data-user-initials>MP</span>
     </header>
     <main class="content">
-      <h1 style="font-size:1.4rem;margin-bottom:.25rem">Pharmacy Profile</h1>
-      <p style="color:var(--muted);margin-bottom:1.5rem">Manage your pharmacy information and status.</p>
+      <h1 style="font-size:1.4rem;margin-bottom:.25rem">ফার্মেসি প্রোফাইল</h1>
+      <p style="color:var(--muted);margin-bottom:1.5rem">তোমার ফার্মেসির তথ্য ও স্ট্যাটাস পরিচালনা করো।</p>
 
       <div class="dash-grid">
         <div class="panel">
-          <div class="panel-head"><h3><i data-lucide="store" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Business Details</h3></div>
+          <div class="panel-head"><h3><i data-lucide="store" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> ব্যবসার তথ্য</h3></div>
           <div class="panel-body">
             <form id="pharmForm" novalidate>
-              <div class="form-group"><label class="form-label">Pharmacy Name</label><input class="form-control" id="phName" required /></div>
-              <div class="form-group"><label class="form-label">Owner / Company</label><input class="form-control" id="phOwner" /></div>
+              <div class="form-group"><label class="form-label">ফার্মেসির নাম</label><input class="form-control" id="phName" required /></div>
+              <div class="form-group"><label class="form-label">মালিক / কোম্পানি</label><input class="form-control" id="phOwner" /></div>
               <div class="grid grid-2" style="gap:.9rem">
-                <div class="form-group"><label class="form-label">Email</label><input class="form-control" type="email" id="phEmail" /></div>
-                <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="phPhone" /></div>
+                <div class="form-group"><label class="form-label">ইমেইল</label><input class="form-control" type="email" id="phEmail" /></div>
+                <div class="form-group"><label class="form-label">ফোন</label><input class="form-control" id="phPhone" /></div>
               </div>
-              <div class="form-group"><label class="form-label">Address</label><input class="form-control" id="phAddress" /></div>
-              <button type="submit" class="btn btn-teal"><i data-lucide="save"></i> Save Changes</button>
+              <div class="form-group"><label class="form-label">ঠিকানা</label><input class="form-control" id="phAddress" /></div>
+              <button type="submit" class="btn btn-teal"><i data-lucide="save"></i> পরিবর্তন সংরক্ষণ</button>
             </form>
           </div>
         </div>
         <div>
           <div class="panel mb-3">
-            <div class="panel-head"><h3><i data-lucide="badge-check" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Verification Status</h3></div>
+            <div class="panel-head"><h3><i data-lucide="badge-check" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> যাচাই স্ট্যাটাস</h3></div>
             <div class="panel-body">
-              <div class="flex items-center gap-2 mb-2"><span class="badge" id="phStatusBadge">Approved</span><span class="badge gray" id="phIdBadge">PHM-001</span></div>
-              <p class="text-muted-2" style="font-size:.85rem;margin:0">Your pharmacy is a verified partner in this demo and can access patient records via QR scan.</p>
+              <div class="flex items-center gap-2 mb-2"><span class="badge" id="phStatusBadge">অনুমোদিত</span><span class="badge gray" id="phIdBadge">PHM-001</span></div>
+              <p class="text-muted-2" style="font-size:.85rem;margin:0">এই ডেমোতে তোমার ফার্মেসি একটি যাচাইকৃত পার্টনার এবং QR স্ক্যানের মাধ্যমে রোগীর রেকর্ড দেখতে পারে।</p>
             </div>
           </div>
           <div class="panel">
-            <div class="panel-head"><h3><i data-lucide="rotate-ccw" style="width:18px;height:18px;vertical-align:middle;color:var(--danger)"></i> Demo Data</h3></div>
+            <div class="panel-head"><h3><i data-lucide="rotate-ccw" style="width:18px;height:18px;vertical-align:middle;color:var(--danger)"></i> ডেমো ডেটা</h3></div>
             <div class="panel-body">
-              <p class="text-muted-2" style="font-size:.85rem">Reset all demo data to its original state.</p>
-              <button class="btn btn-ghost btn-block" id="resetBtn" style="color:var(--danger);border-color:rgba(217,83,79,.3)"><i data-lucide="rotate-ccw"></i> Reset Demo Data</button>
+              <p class="text-muted-2" style="font-size:.85rem">সব ডেমো ডেটা আগের অবস্থায় ফিরিয়ে নাও।</p>
+              <button class="btn btn-ghost btn-block" id="resetBtn" style="color:var(--danger);border-color:rgba(217,83,79,.3)"><i data-lucide="rotate-ccw"></i> ডেমো ডেটা রিসেট</button>
             </div>
           </div>
         </div>
@@ -81,14 +81,15 @@
     document.getElementById('phAddress').value = p.address || '';
     document.getElementById('phIdBadge').textContent = p.id || PHARM_ID;
     const badge = document.getElementById('phStatusBadge');
-    badge.textContent = (p.status || 'approved').charAt(0).toUpperCase() + (p.status || 'approved').slice(1);
-    badge.className = 'badge ' + (p.status === 'approved' ? '' : 'gray');
+    const st = p.status || 'approved';
+    badge.textContent = st === 'approved' ? 'অনুমোদিত' : st === 'pending' ? 'অপেক্ষমাণ' : 'প্রত্যাখ্যাত';
+    badge.className = 'badge ' + (st === 'approved' ? '' : st === 'pending' ? 'accent' : 'danger');
   }
 
   document.getElementById('pharmForm').addEventListener('submit', e => {
     e.preventDefault();
     const name = document.getElementById('phName').value.trim();
-    if (!name) { toast('Pharmacy name is required.', 'warning'); return; }
+    if (!name) { toast('ফার্মেসির নাম আবশ্যক।', 'warning'); return; }
     const list = DB.pharmacies();
     const idx = list.findIndex(x => x.id === PHARM_ID);
     if (idx >= 0) {
@@ -101,13 +102,13 @@
       });
       smpSet(SMK.PHARMACIES, list);
     }
-    toast('Pharmacy profile updated.', 'success');
+    toast('ফার্মেসি প্রোফাইল হালনাগাদ হয়েছে।', 'success');
   });
 
   document.getElementById('resetBtn').addEventListener('click', () => {
-    confirmAction({ title: 'Reset all demo data?', text: 'This restores original sample data.', confirmText: 'Reset', danger: true }).then(ok => {
+    confirmAction({ title: 'সব ডেমো ডেটা রিসেট?', text: 'এটি মূল নমুনা ডেটা ফিরিয়ে আনে।', confirmText: 'রিসেট', danger: true }).then(ok => {
       if (!ok) return;
-      DB.resetAll(); toast('Demo data reset.', 'success'); setTimeout(() => location.reload(), 700);
+      DB.resetAll(); toast('ডেমো ডেটা রিসেট হয়েছে।', 'success'); setTimeout(() => location.reload(), 700);
     });
   });
 

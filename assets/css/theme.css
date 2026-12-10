@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
 :root {
   --navy: #193653;
   --navy-600: #12293f;
@@ -20,7 +22,7 @@
   --shadow-sm: 0 2px 8px rgba(25, 54, 83, 0.06);
   --shadow: 0 10px 30px rgba(25, 54, 83, 0.08);
   --shadow-lg: 0 24px 60px rgba(25, 54, 83, 0.14);
-  --font: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font: "Hind Siliguri", "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --sidebar-w: 264px;
 }
 
@@ -33,7 +35,7 @@ body {
   color: var(--ink);
   background: var(--bg);
   margin: 0;
-  line-height: 1.6;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 

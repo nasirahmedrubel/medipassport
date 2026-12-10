@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Access History — Smart Medicine Passport</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>অ্যাক্সেস হিস্ট্রি — স্মার্ট মেডিসিন পাসপোর্ট</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/theme.css" />
   <link rel="stylesheet" href="../assets/css/dashboard.css" />
 </head>
@@ -14,22 +14,22 @@
   <div class="sidebar-backdrop"></div>
   <div class="main">
     <header class="topbar">
-      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
-      <div class="page-title">Access History</div>
-      <div class="search-box"><i data-lucide="search"></i><input type="text" id="histSearch" placeholder="Search..." /></div>
-      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <button class="icon-btn menu-toggle" aria-label="মেনু"><i data-lucide="menu"></i></button>
+      <div class="page-title">অ্যাক্সেস হিস্ট্রি</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" id="histSearch" placeholder="খুঁজুন..." /></div>
+      <button class="icon-btn" aria-label="নোটিফিকেশন"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
       <span class="avatar" data-user-initials>MP</span>
     </header>
     <main class="content">
-      <h1 style="font-size:1.4rem;margin-bottom:.25rem">Access History</h1>
-      <p style="color:var(--muted);margin-bottom:1.5rem">A complete log of patient records accessed by your pharmacy.</p>
+      <h1 style="font-size:1.4rem;margin-bottom:.25rem">অ্যাক্সেস হিস্ট্রি</h1>
+      <p style="color:var(--muted);margin-bottom:1.5rem">তোমার ফার্মেসি কর্তৃক দেখা রোগীর রেকর্ডের সম্পূর্ণ লগ।</p>
 
       <div class="panel">
-        <div class="panel-head"><h3><i data-lucide="history" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Scan Log <span class="badge gray" id="histCount">0</span></h3></div>
+        <div class="panel-head"><h3><i data-lucide="history" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> স্ক্যান লগ <span class="badge gray" id="histCount">০</span></h3></div>
         <div class="panel-body tight">
           <div class="table-wrap" style="border:none;border-radius:0">
             <table class="data-table">
-              <thead><tr><th>Patient</th><th>Demo ID</th><th>Pharmacy</th><th>Date &amp; Time</th><th>Result</th></tr></thead>
+              <thead><tr><th>রোগী</th><th>ডেমো আইডি</th><th>ফার্মেসি</th><th>তারিখ ও সময়</th><th>ফলাফল</th></tr></thead>
               <tbody id="histTable"></tbody>
             </table>
           </div>
@@ -59,7 +59,7 @@
     const empty = document.getElementById('histEmpty');
     if (!scans.length) {
       tbody.innerHTML = ''; empty.classList.remove('hidden');
-      empty.innerHTML = '<div class="empty-state"><div class="es-icon"><i data-lucide="history"></i></div><h3>No access history</h3><p>Scans will be logged here automatically.</p></div>';
+      empty.innerHTML = '<div class="empty-state"><div class="es-icon"><i data-lucide="history"></i></div><h3>কোনো অ্যাক্সেস হিস্ট্রি নেই</h3><p>স্ক্যান করলে এখানে স্বয়ংক্রিয়ভাবে লগ হবে।</p></div>';
       refreshIcons(); return;
     }
     empty.classList.add('hidden');
@@ -69,7 +69,7 @@
         '<td>' + s.patientId + '</td>' +
         '<td>' + escapeHtml(s.pharmacy) + '</td>' +
         '<td>' + escapeHtml(s.time) + '</td>' +
-        '<td><span class="badge">' + escapeHtml(s.result) + '</span></td>' +
+        '<td><span class="badge">' + (s.result === 'Success' ? 'সফল' : escapeHtml(s.result)) + '</span></td>' +
       '</tr>'
     ).join('');
     refreshIcons();

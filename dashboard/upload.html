@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Upload Prescription — Smart Medicine Passport</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>প্রেসক্রিপশন আপলোড — স্মার্ট মেডিসিন পাসপোর্ট</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/theme.css" />
   <link rel="stylesheet" href="../assets/css/dashboard.css" />
 </head>
@@ -14,45 +14,45 @@
   <div class="sidebar-backdrop"></div>
   <div class="main">
     <header class="topbar">
-      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
-      <div class="page-title">Upload Prescription</div>
-      <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="Search..." /></div>
-      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
-      <span class="avatar" data-user-initials>AR</span>
+      <button class="icon-btn menu-toggle" aria-label="মেনু"><i data-lucide="menu"></i></button>
+      <div class="page-title">প্রেসক্রিপশন আপলোড</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="খুঁজুন..." /></div>
+      <button class="icon-btn" aria-label="নোটিফিকেশন"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <span class="avatar" data-user-initials>আর</span>
     </header>
     <main class="content">
-      <h1 style="font-size:1.4rem;margin-bottom:.25rem">Upload a Prescription</h1>
-      <p style="color:var(--muted);margin-bottom:1.5rem">Add a photo or PDF of your prescription. Demo only — files are not uploaded anywhere.</p>
+      <h1 style="font-size:1.4rem;margin-bottom:.25rem">প্রেসক্রিপশন আপলোড করো</h1>
+      <p style="color:var(--muted);margin-bottom:1.5rem">তোমার প্রেসক্রিপশনের একটি ছবি বা PDF যোগ করো। শুধু ডেমো — ফাইল কোথাও আপলোড হয় না।</p>
 
       <div class="dash-grid">
         <div class="panel">
-          <div class="panel-head"><h3><i data-lucide="upload" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Prescription File</h3></div>
+          <div class="panel-head"><h3><i data-lucide="upload" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> প্রেসক্রিপশন ফাইল</h3></div>
           <div class="panel-body">
             <div class="dropzone" id="dropzone">
               <input type="file" id="fileInput" accept="image/*,.pdf" hidden />
               <i data-lucide="cloud-upload"></i>
-              <div class="dz-title">Click to upload or drag &amp; drop</div>
-              <div class="dz-sub">PNG, JPG or PDF up to 5 MB</div>
+              <div class="dz-title">আপলোড করতে ক্লিক করো বা ড্র্যাগ করো</div>
+              <div class="dz-sub">PNG, JPG বা PDF — সর্বোচ্চ ৫ MB</div>
             </div>
             <div id="filePreview"></div>
           </div>
         </div>
 
         <div class="panel">
-          <div class="panel-head"><h3><i data-lucide="file-edit" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Details</h3></div>
+          <div class="panel-head"><h3><i data-lucide="file-edit" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> বিবরণ</h3></div>
           <div class="panel-body">
             <form id="uploadForm" novalidate>
-              <div class="form-group"><label class="form-label">Prescription Title</label><input class="form-control" id="uTitle" placeholder="e.g. Fever Treatment" required /></div>
-              <div class="form-group"><label class="form-label">Doctor Name</label><input class="form-control" id="uDoctor" placeholder="e.g. Dr. Mahmud Karim" required /></div>
-              <div class="form-group"><label class="form-label">Hospital / Clinic</label><input class="form-control" id="uHospital" placeholder="e.g. Dhaka Medical College" /></div>
-              <div class="form-group"><label class="form-label">Date</label><input class="form-control" type="date" id="uDate" required /></div>
-              <div class="form-group"><label class="form-label">Notes / Instructions</label><textarea class="form-control" id="uNotes" placeholder="Any instructions from your doctor..."></textarea></div>
-              <button type="submit" class="btn btn-teal btn-block"><i data-lucide="save"></i> Save Prescription</button>
+              <div class="form-group"><label class="form-label">প্রেসক্রিপশনের শিরোনাম</label><input class="form-control" id="uTitle" placeholder="যেমন: জ্বরের চিকিৎসা" required /></div>
+              <div class="form-group"><label class="form-label">ডাক্তারের নাম</label><input class="form-control" id="uDoctor" placeholder="যেমন: ডা. সাহিদা আক্তার" required /></div>
+              <div class="form-group"><label class="form-label">হাসপাতাল / ক্লিনিক</label><input class="form-control" id="uHospital" placeholder="যেমন: ঢাকা মেডিকেল কলেজ" /></div>
+              <div class="form-group"><label class="form-label">তারিখ</label><input class="form-control" type="date" id="uDate" required /></div>
+              <div class="form-group"><label class="form-label">নোট / নির্দেশনা</label><textarea class="form-control" id="uNotes" placeholder="ডাক্তারের কোনো নির্দেশনা..."></textarea></div>
+              <button type="submit" class="btn btn-teal btn-block"><i data-lucide="save"></i> প্রেসক্রিপশন সংরক্ষণ</button>
             </form>
           </div>
         </div>
       </div>
-      <div class="demo-note" style="margin-top:1.25rem"><i data-lucide="shield-alert" style="width:14px;height:14px;vertical-align:middle"></i> This demo does not perform OCR or medical verification. Uploaded files are not stored or sent anywhere.</div>
+      <div class="demo-note" style="margin-top:1.25rem"><i data-lucide="shield-alert" style="width:14px;height:14px;vertical-align:middle"></i> এই ডেমোতে OCR বা চিকিৎসা যাচাই হয় না। আপলোড করা ফাইল কোথাও সংরক্ষণ বা পাঠানো হয় না।</div>
     </main>
   </div>
 </div>
@@ -90,17 +90,17 @@
   }
 
   function handleFile(file) {
-    if (file.size > 5 * 1024 * 1024) { toast('File is larger than 5 MB.', 'error'); return; }
+    if (file.size > 5 * 1024 * 1024) { toast('ফাইল ৫ MB এর বেশি।', 'error'); return; }
     const isImg = file.type.startsWith('image/');
     const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
-    if (!isImg && !isPdf) { toast('Please upload an image or PDF.', 'warning'); return; }
+    if (!isImg && !isPdf) { toast('অনুগ্রহ করে একটি ছবি বা PDF আপলোড করো।', 'warning'); return; }
     selectedFile = file;
     const preview = document.getElementById('filePreview');
     if (isImg) {
       const url = URL.createObjectURL(file);
-      preview.innerHTML = '<div class="file-preview"><img class="thumb" src="' + url + '" alt="preview" /><div class="fp-info"><div class="fp-name">' + escapeHtml(file.name) + '</div><div class="fp-size">' + humanSize(file.size) + ' · Image</div></div><button class="icon-btn" id="removeFile"><i data-lucide="trash-2"></i></button></div>';
+      preview.innerHTML = '<div class="file-preview"><img class="thumb" src="' + url + '" alt="preview" /><div class="fp-info"><div class="fp-name">' + escapeHtml(file.name) + '</div><div class="fp-size">' + humanSize(file.size) + ' · ছবি</div></div><button class="icon-btn" id="removeFile"><i data-lucide="trash-2"></i></button></div>';
     } else {
-      preview.innerHTML = '<div class="file-preview"><span class="thumb"><i data-lucide="file-text"></i></span><div class="fp-info"><div class="fp-name">' + escapeHtml(file.name) + '</div><div class="fp-size">' + humanSize(file.size) + ' · PDF Document</div></div><button class="icon-btn" id="removeFile"><i data-lucide="trash-2"></i></button></div>';
+      preview.innerHTML = '<div class="file-preview"><span class="thumb"><i data-lucide="file-text"></i></span><div class="fp-info"><div class="fp-name">' + escapeHtml(file.name) + '</div><div class="fp-size">' + humanSize(file.size) + ' · PDF ডকুমেন্ট</div></div><button class="icon-btn" id="removeFile"><i data-lucide="trash-2"></i></button></div>';
     }
     document.getElementById('removeFile').addEventListener('click', () => { selectedFile = null; preview.innerHTML = ''; fileInput.value = ''; });
     refreshIcons();
@@ -113,8 +113,8 @@
     const hospital = document.getElementById('uHospital').value.trim();
     const date = document.getElementById('uDate').value;
     const notes = document.getElementById('uNotes').value.trim();
-    if (!title || !doctor || !date) { toast('Please fill title, doctor and date.', 'warning'); return; }
-    if (!selectedFile) { toast('Please attach a prescription file.', 'warning'); return; }
+    if (!title || !doctor || !date) { toast('শিরোনাম, ডাক্তার ও তারিখ পূরণ করুন।', 'warning'); return; }
+    if (!selectedFile) { toast('একটি প্রেসক্রিপশন ফাইল সংযুক্ত করুন।', 'warning'); return; }
 
     const rec = {
       id: smpUid('PRX'),
@@ -122,14 +122,14 @@
       title, doctor,
       hospital: hospital || '—',
       date, status: 'Active',
-      notes: notes || 'No additional notes.',
+      notes: notes || 'অতিরিক্ত কোনো নোট নেই।',
       medicines: [],
       fileName: selectedFile.name,
       fileType: selectedFile.type,
     };
     DB.addPrescription(rec);
-    DB.addActivity('Ayesha Rahman', 'Patient', 'Uploaded a new prescription', rec.id);
-    Swal.fire({ icon: 'success', title: 'Prescription saved!', text: 'Your demo prescription has been added.', confirmButtonColor: '#15958e' })
+    DB.addActivity('রুবাইয়া এনি', 'Patient', 'নতুন একটি প্রেসক্রিপশন আপলোড করেছেন', rec.id);
+    Swal.fire({ icon: 'success', title: 'প্রেসক্রিপশন সংরক্ষিত!', text: 'তোমার ডেমো প্রেসক্রিপশন যোগ হয়েছে।', confirmButtonColor: '#15958e' })
       .then(() => { location.href = 'prescriptions.html'; });
   });
   refreshIcons();

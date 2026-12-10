@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My QR Code — Smart Medicine Passport</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>আমার QR কোড — স্মার্ট মেডিসিন পাসপোর্ট</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/theme.css" />
   <link rel="stylesheet" href="../assets/css/dashboard.css" />
 </head>
@@ -14,52 +14,52 @@
   <div class="sidebar-backdrop"></div>
   <div class="main">
     <header class="topbar">
-      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
-      <div class="page-title">My QR Code</div>
-      <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="Search..." /></div>
-      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
-      <span class="avatar" data-user-initials>AR</span>
+      <button class="icon-btn menu-toggle" aria-label="মেনু"><i data-lucide="menu"></i></button>
+      <div class="page-title">আমার QR কোড</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="খুঁজুন..." /></div>
+      <button class="icon-btn" aria-label="নোটিফিকেশন"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <span class="avatar" data-user-initials>আর</span>
     </header>
     <main class="content">
-      <h1 style="font-size:1.4rem;margin-bottom:.25rem">My Medicine Passport QR</h1>
-      <p style="color:var(--muted);margin-bottom:1.5rem">Present this code to an authorized partner pharmacy to share your records.</p>
+      <h1 style="font-size:1.4rem;margin-bottom:.25rem">আমার মেডিসিন পাসপোর্ট QR</h1>
+      <p style="color:var(--muted);margin-bottom:1.5rem">তোমার রেকর্ড শেয়ার করতে অনুমোদিত পার্টনার ফার্মেসিকে এই কোডটি দেখাও।</p>
 
       <div class="dash-grid">
         <div class="panel">
-          <div class="panel-head"><h3><i data-lucide="qr-code" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Your QR Code</h3></div>
+          <div class="panel-head"><h3><i data-lucide="qr-code" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> তোমার QR কোড</h3></div>
           <div class="panel-body">
             <div class="qr-box" id="printArea">
               <div class="flex items-center gap-2 mb-2" style="justify-content:center">
-                <span class="avatar">AR</span>
-                <div style="text-align:left"><div style="font-weight:700;color:var(--navy)" id="qrName">Ayesha Rahman</div><div style="font-size:.78rem;color:var(--muted)">Patient</div></div>
+                <span class="avatar">আর</span>
+                <div style="text-align:left"><div style="font-weight:700;color:var(--navy)" id="qrName">রুবাইয়া এনি</div><div style="font-size:.78rem;color:var(--muted)">রোগী</div></div>
               </div>
               <div class="qr-canvas-wrap"><div id="qr-canvas"></div></div>
               <div class="qr-id" id="qrId">SMP-2024-0042</div>
-              <div style="font-size:.78rem;color:var(--muted);margin-top:.75rem">Demo token only — no medical data encoded</div>
+              <div style="font-size:.78rem;color:var(--muted);margin-top:.75rem">শুধু ডেমো টোকেন — কোনো চিকিৎসা তথ্য নেই</div>
             </div>
             <div class="flex gap-2 mt-3" style="justify-content:center;flex-wrap:wrap">
-              <button class="btn btn-teal" id="downloadBtn"><i data-lucide="download"></i> Download QR</button>
-              <button class="btn btn-ghost" id="printBtn"><i data-lucide="printer"></i> Print</button>
+              <button class="btn btn-teal" id="downloadBtn"><i data-lucide="download"></i> QR ডাউনলোড</button>
+              <button class="btn btn-ghost" id="printBtn"><i data-lucide="printer"></i> প্রিন্ট</button>
             </div>
           </div>
         </div>
 
         <div>
           <div class="panel mb-3">
-            <div class="panel-head"><h3><i data-lucide="store" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> For Partner Pharmacies</h3></div>
+            <div class="panel-head"><h3><i data-lucide="store" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> পার্টনার ফার্মেসির জন্য</h3></div>
             <div class="panel-body">
               <ul class="check-list" style="margin-top:0">
-                <li><i data-lucide="check-circle-2"></i> Open the Scan Patient QR screen in the pharmacy dashboard</li>
-                <li><i data-lucide="check-circle-2"></i> Scan or enter this patient's demo ID</li>
-                <li><i data-lucide="check-circle-2"></i> View authorized prescription and medicine records</li>
-                <li><i data-lucide="check-circle-2"></i> Every access is recorded in the history log</li>
+                <li><i data-lucide="check-circle-2"></i> ফার্মেসি ড্যাশবোর্ডে রোগীর QR স্ক্যান স্ক্রিন খুলুন</li>
+                <li><i data-lucide="check-circle-2"></i> এই রোগীর ডেমো আইডি স্ক্যান করুন বা লিখুন</li>
+                <li><i data-lucide="check-circle-2"></i> অনুমোদিত প্রেসক্রিপশন ও ওষুধের রেকর্ড দেখুন</li>
+                <li><i data-lucide="check-circle-2"></i> প্রতিটি অ্যাক্সেস হিস্ট্রি লগে রেকর্ড হয়</li>
               </ul>
             </div>
           </div>
           <div class="panel">
-            <div class="panel-head"><h3><i data-lucide="shield-check" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Privacy Notice</h3></div>
+            <div class="panel-head"><h3><i data-lucide="shield-check" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> প্রাইভেসি নোটিশ</h3></div>
             <div class="panel-body">
-              <p class="text-muted-2" style="font-size:.88rem;margin:0">This QR code contains only a non-sensitive demo identifier. It does not contain your name, prescriptions, or any medical information. Records are shown only to authorized pharmacies in this demo.</p>
+              <p class="text-muted-2" style="font-size:.88rem;margin:0">এই QR কোডে কেবল একটি সংবেদনশীল-নয় এমন ডেমো আইডি থাকে। এতে তোমার নাম, প্রেসক্রিপশন বা কোনো চিকিৎসা তথ্য নেই। এই ডেমোতে কেবল অনুমোদিত ফার্মেসিকেই রেকর্ড দেখানো হয়।</p>
             </div>
           </div>
         </div>
@@ -81,7 +81,7 @@
   const pid = CURRENT_PATIENT_ID;
   const patient = DB.patient(pid);
   const demoId = patient ? patient.id : pid;
-  const demoName = patient ? patient.name : 'Ayesha Rahman';
+  const demoName = patient ? patient.name : 'রুবাইয়া এনি';
 
   document.getElementById('qrId').textContent = demoId;
   document.getElementById('qrName').textContent = demoName;
@@ -95,12 +95,12 @@
 
   document.getElementById('downloadBtn').addEventListener('click', () => {
     const canvas = document.querySelector('#qr-canvas canvas');
-    if (!canvas) { toast('QR not ready yet.', 'warning'); return; }
+    if (!canvas) { toast('QR এখনো তৈরি হয়নি।', 'warning'); return; }
     const link = document.createElement('a');
     link.download = 'medicine-passport-qr-' + demoId + '.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
-    toast('QR code downloaded.', 'success');
+    toast('QR কোড ডাউনলোড হয়েছে।', 'success');
   });
 
   document.getElementById('printBtn').addEventListener('click', () => {
@@ -108,9 +108,9 @@
     if (!canvas) return;
     const dataUrl = canvas.toDataURL('image/png');
     const w = window.open('', '_blank');
-    w.document.write('<html><head><title>Print QR</title><style>body{font-family:sans-serif;text-align:center;padding:40px}img{width:260px;height:260px}h2{margin:8px 0}p{color:#555}</style></head><body>' +
-      '<h2>' + demoName + '</h2><p>Smart Medicine Passport — ' + demoId + '</p>' +
-      '<img src="' + dataUrl + '" /><p>Demo token only. No medical data encoded.</p></body></html>');
+    w.document.write('<html><head><title>QR প্রিন্ট</title><style>body{font-family:sans-serif;text-align:center;padding:40px}img{width:260px;height:260px}h2{margin:8px 0}p{color:#555}</style></head><body>' +
+      '<h2>' + demoName + '</h2><p>স্মার্ট মেডিসিন পাসপোর্ট — ' + demoId + '</p>' +
+      '<img src="' + dataUrl + '" /><p>শুধু ডেমো টোকেন। কোনো চিকিৎসা তথ্য নেই।</p></body></html>');
     w.document.close();
     w.focus();
     setTimeout(() => w.print(), 300);

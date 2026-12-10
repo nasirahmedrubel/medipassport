@@ -4,9 +4,9 @@
    ============================================================ */
 
 const DEMO_USERS = {
-  'patient@demo.com': { role: 'patient', name: 'Ayesha Rahman', password: 'password123' },
+  'patient@demo.com': { role: 'patient', name: 'রুবাইয়া এনি', password: 'password123' },
   'pharmacy@demo.com': { role: 'pharmacy', name: 'MediCare Pharmacy', password: 'password123' },
-  'admin@demo.com': { role: 'admin', name: 'System Admin', password: 'password123' },
+  'admin@demo.com': { role: 'admin', name: 'সিস্টেম অ্যাডমিন', password: 'password123' },
 };
 
 const ROLE_HOME = {
@@ -28,8 +28,8 @@ function clearSession() {
 function loginUser(email, password) {
   const key = (email || '').trim().toLowerCase();
   const user = DEMO_USERS[key];
-  if (!user) return { ok: false, message: 'No demo account found for this email.' };
-  if (password !== user.password) return { ok: false, message: 'Incorrect password. Please try again.' };
+  if (!user) return { ok: false, message: 'এই ইমেইলে কোনো ডেমো অ্যাকাউন্ট পাওয়া যায়নি।' };
+  if (password !== user.password) return { ok: false, message: 'পাসওয়ার্ড ভুল। আবার চেষ্টা করুন।' };
   const session = { email: key, role: user.role, name: user.name, loginAt: Date.now() };
   setSession(session);
   return { ok: true, session };
@@ -58,7 +58,10 @@ function renderSessionUser() {
   const s = getSession();
   if (!s) return;
   document.querySelectorAll('[data-user-name]').forEach(el => el.textContent = s.name);
-  document.querySelectorAll('[data-user-role]').forEach(el => el.textContent = s.role.charAt(0).toUpperCase() + s.role.slice(1));
+  document.querySelectorAll('[data-user-role]').forEach(el => {
+    const map = { patient: 'রোগী', pharmacy: 'ফার্মেসি', admin: 'অ্যাডমিন' };
+    el.textContent = map[s.role] || s.role;
+  });
   document.querySelectorAll('[data-user-initials]').forEach(el => {
     el.textContent = s.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
   });

@@ -1,65 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login — Smart Medicine Passport</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>লগ ইন — স্মার্ট মেডিসিন পাসপোর্ট</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/theme.css" />
 </head>
 <body>
 <div class="auth-wrap">
   <!-- Left brand panel -->
   <aside class="auth-side">
-    <a class="brand" href="index.html"><span class="logo-mark"><i data-lucide="shield-plus"></i></span> Smart Medicine Passport</a>
+    <a class="brand" href="index.html"><span class="logo-mark"><i data-lucide="shield-plus"></i></span> স্মার্ট মেডিসিন পাসপোর্ট</a>
     <div>
-      <h2>Welcome back to smarter healthcare.</h2>
-      <p>Your prescriptions, medicines and reminders — safe, organized and always within reach.</p>
-      <div class="auth-feature"><i data-lucide="shield-check"></i> Secure demo authentication</div>
-      <div class="auth-feature"><i data-lucide="bell-ring"></i> Never miss a medicine</div>
-      <div class="auth-feature"><i data-lucide="qr-code"></i> Instant QR sharing</div>
+      <h2>স্মার্ট স্বাস্থ্যসেবায় স্বাগতম।</h2>
+      <p>তোমার প্রেসক্রিপশন, ওষুধ ও রিমাইন্ডার — নিরাপদ, গোছানো এবং সবসময় নাগালে।</p>
+      <div class="auth-feature"><i data-lucide="shield-check"></i> নিরাপদ ডেমো প্রমাণীকরণ</div>
+      <div class="auth-feature"><i data-lucide="bell-ring"></i> কোনো ওষুধ বাদ যাবে না</div>
+      <div class="auth-feature"><i data-lucide="qr-code"></i> তাৎক্ষণিক QR শেয়ারিং</div>
     </div>
-    <p style="font-size:.8rem;position:relative;z-index:1">© 2024 Smart Medicine Passport — University Demo</p>
+    <p style="font-size:.8rem;position:relative;z-index:1">© ২০২৪ স্মার্ট মেডিসিন পাসপোর্ট — বিশ্ববিদ্যালয় ডেমো</p>
   </aside>
 
   <!-- Right form -->
   <main class="auth-main">
     <div class="auth-card">
-      <h2>Sign in to your account</h2>
-      <p style="color:var(--muted);font-size:.92rem;margin-bottom:1.5rem">Choose your role, then use the demo credentials.</p>
+      <a href="index.html" class="btn btn-ghost btn-sm" style="margin-bottom:1.1rem"><i data-lucide="arrow-left"></i> হোমে ফিরে যাও</a>
+      <h2>তোমার অ্যাকাউন্টে সাইন ইন করো</h2>
+      <p style="color:var(--muted);font-size:.92rem;margin-bottom:1.5rem">তোমার ভূমিকা বেছে নাও, তারপর ডেমো লগইন তথ্য ব্যবহার করো।</p>
 
       <div class="role-tabs" id="roleTabs">
-        <button type="button" class="role-tab active" data-role="patient"><i data-lucide="user"></i> Patient</button>
-        <button type="button" class="role-tab" data-role="pharmacy"><i data-lucide="store"></i> Pharmacy</button>
-        <button type="button" class="role-tab" data-role="admin"><i data-lucide="shield"></i> Admin</button>
+        <button type="button" class="role-tab active" data-role="patient"><i data-lucide="user"></i> রোগী</button>
+        <button type="button" class="role-tab" data-role="pharmacy"><i data-lucide="store"></i> ফার্মেসি</button>
+        <button type="button" class="role-tab" data-role="admin"><i data-lucide="shield"></i> অ্যাডমিন</button>
       </div>
 
       <form id="loginForm" novalidate>
         <div class="form-group">
-          <label class="form-label">Email Address</label>
+          <label class="form-label">ইমেইল ঠিকানা</label>
           <input class="form-control" type="email" id="email" name="email" value="patient@demo.com" required />
         </div>
         <div class="form-group">
-          <label class="form-label">Password</label>
+          <label class="form-label">পাসওয়ার্ড</label>
           <div class="input-group">
             <input class="form-control" type="password" id="password" name="password" value="password123" required />
-            <button type="button" class="toggle-pass" id="togglePass" aria-label="Show password"><i data-lucide="eye"></i></button>
+            <button type="button" class="toggle-pass" id="togglePass" aria-label="পাসওয়ার্ড দেখাও"><i data-lucide="eye"></i></button>
           </div>
         </div>
         <div class="flex justify-between items-center mb-2">
-          <label class="flex items-center gap-1" style="font-size:.85rem;color:var(--muted)"><input type="checkbox" id="remember" checked /> Remember me</label>
-          <a href="#" style="font-size:.85rem" onclick="event.preventDefault();toast('Demo only — password reset is not available.','info')">Forgot password?</a>
+          <label class="flex items-center gap-1" style="font-size:.85rem;color:var(--muted)"><input type="checkbox" id="remember" checked /> আমাকে মনে রাখো</label>
+          <a href="#" style="font-size:.85rem" onclick="event.preventDefault();toast('শুধু ডেমো — পাসওয়ার্ড রিসেট নেই।','info')">পাসওয়ার্ড ভুলে গেছ?</a>
         </div>
-        <button type="submit" class="btn btn-teal btn-block btn-lg">Sign In</button>
+        <button type="submit" class="btn btn-teal btn-block btn-lg">সাইন ইন</button>
       </form>
 
       <div class="demo-note">
-        <strong><i data-lucide="key-round" style="width:14px;height:14px;vertical-align:middle"></i> Demo Credentials</strong><br />
-        Patient: <code>patient@demo.com</code> · Pharmacy: <code>pharmacy@demo.com</code> · Admin: <code>admin@demo.com</code><br />
-        Password (all): <code>password123</code>
+        <strong><i data-lucide="key-round" style="width:14px;height:14px;vertical-align:middle"></i> ডেমো লগইন তথ্য</strong><br />
+        রোগী: <code>patient@demo.com</code> · ফার্মেসি: <code>pharmacy@demo.com</code> · অ্যাডমিন: <code>admin@demo.com</code><br />
+        পাসওয়ার্ড (সব): <code>password123</code>
       </div>
 
-      <div class="auth-switch">Don't have an account? <a href="register.html">Create one</a></div>
+      <div class="auth-switch">অ্যাকাউন্ট নেই? <a href="register.html">একটি খোলো</a></div>
     </div>
   </main>
 </div>
@@ -91,19 +92,18 @@
     e.preventDefault();
     const email = document.getElementById('email').value.trim();
     const password = document.getElementById('password').value;
-    if (!email || !password) { toast('Please enter email and password.', 'warning'); return; }
+    if (!email || !password) { toast('ইমেইল ও পাসওয়ার্ড দিন।', 'warning'); return; }
     const res = loginUser(email, password);
     if (!res.ok) { toast(res.message, 'error'); return; }
-    toast('Welcome back, ' + res.session.name + '!', 'success');
+    toast('স্বাগতম, ' + res.session.name + '!', 'success');
     setTimeout(() => {
       location.href = 'dashboard/' + ROLE_HOME[res.session.role];
     }, 700);
   });
 
-  // If already logged in, offer to continue
   const s = getSession();
   if (s) {
-    toast('You are signed in as ' + s.name + '.', 'info');
+    toast('তুমি ' + s.name + ' হিসেবে সাইন ইন করা আছো।', 'info');
   }
   refreshIcons();
 </script>

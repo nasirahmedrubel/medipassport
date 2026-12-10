@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Profile — Smart Medicine Passport</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>প্রোফাইল — স্মার্ট মেডিসিন পাসপোর্ট</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/theme.css" />
   <link rel="stylesheet" href="../assets/css/dashboard.css" />
 </head>
@@ -14,51 +14,51 @@
   <div class="sidebar-backdrop"></div>
   <div class="main">
     <header class="topbar">
-      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
-      <div class="page-title">Profile</div>
-      <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="Search..." /></div>
-      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
-      <span class="avatar" data-user-initials>AR</span>
+      <button class="icon-btn menu-toggle" aria-label="মেনু"><i data-lucide="menu"></i></button>
+      <div class="page-title">প্রোফাইল</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" placeholder="খুঁজুন..." /></div>
+      <button class="icon-btn" aria-label="নোটিফিকেশন"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <span class="avatar" data-user-initials>আর</span>
     </header>
     <main class="content">
-      <h1 style="font-size:1.4rem;margin-bottom:.25rem">My Profile</h1>
-      <p style="color:var(--muted);margin-bottom:1.5rem">Manage your personal information.</p>
+      <h1 style="font-size:1.4rem;margin-bottom:.25rem">আমার প্রোফাইল</h1>
+      <p style="color:var(--muted);margin-bottom:1.5rem">তোমার ব্যক্তিগত তথ্য পরিচালনা করো।</p>
 
       <div class="dash-grid">
         <div class="panel">
-          <div class="panel-head"><h3><i data-lucide="user" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Personal Details</h3></div>
+          <div class="panel-head"><h3><i data-lucide="user" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> ব্যক্তিগত তথ্য</h3></div>
           <div class="panel-body">
             <form id="profileForm" novalidate>
-              <div class="flex items-center gap-2 mb-3"><span class="avatar" style="width:64px;height:64px;font-size:1.3rem" id="profAvatar">AR</span><div><div style="font-weight:700;color:var(--navy)">Patient Account</div><div style="font-size:.8rem;color:var(--muted)" id="profId">SMP-2024-0042</div></div></div>
-              <div class="form-group"><label class="form-label">Full Name</label><input class="form-control" id="pName" required /></div>
-              <div class="form-group"><label class="form-label">Email</label><input class="form-control" type="email" id="pEmail" required /></div>
+              <div class="flex items-center gap-2 mb-3"><span class="avatar" style="width:64px;height:64px;font-size:1.3rem" id="profAvatar">আর</span><div><div style="font-weight:700;color:var(--navy)">রোগী অ্যাকাউন্ট</div><div style="font-size:.8rem;color:var(--muted)" id="profId">SMP-2024-0042</div></div></div>
+              <div class="form-group"><label class="form-label">পুরো নাম</label><input class="form-control" id="pName" required /></div>
+              <div class="form-group"><label class="form-label">ইমেইল</label><input class="form-control" type="email" id="pEmail" required /></div>
               <div class="grid grid-2" style="gap:.9rem">
-                <div class="form-group"><label class="form-label">Phone</label><input class="form-control" id="pPhone" /></div>
-                <div class="form-group"><label class="form-label">Date of Birth</label><input class="form-control" type="date" id="pDob" /></div>
+                <div class="form-group"><label class="form-label">ফোন</label><input class="form-control" id="pPhone" /></div>
+                <div class="form-group"><label class="form-label">জন্ম তারিখ</label><input class="form-control" type="date" id="pDob" /></div>
               </div>
               <div class="grid grid-2" style="gap:.9rem">
-                <div class="form-group"><label class="form-label">Blood Group</label><input class="form-control" id="pBlood" /></div>
-                <div class="form-group"><label class="form-label">Joined</label><input class="form-control" id="pJoined" disabled /></div>
+                <div class="form-group"><label class="form-label">রক্তের গ্রুপ</label><input class="form-control" id="pBlood" /></div>
+                <div class="form-group"><label class="form-label">যোগদান</label><input class="form-control" id="pJoined" disabled /></div>
               </div>
-              <div class="form-group"><label class="form-label">Address</label><input class="form-control" id="pAddress" /></div>
-              <button type="submit" class="btn btn-teal"><i data-lucide="save"></i> Save Changes</button>
+              <div class="form-group"><label class="form-label">ঠিকানা</label><input class="form-control" id="pAddress" /></div>
+              <button type="submit" class="btn btn-teal"><i data-lucide="save"></i> পরিবর্তন সংরক্ষণ</button>
             </form>
           </div>
         </div>
 
         <div>
           <div class="panel mb-3">
-            <div class="panel-head"><h3><i data-lucide="settings" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Demo Settings</h3></div>
+            <div class="panel-head"><h3><i data-lucide="settings" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> ডেমো সেটিংস</h3></div>
             <div class="panel-body">
-              <p class="text-muted-2" style="font-size:.88rem">Reset all demo data back to its original state. Useful before a presentation.</p>
-              <button class="btn btn-ghost btn-block" id="resetBtn" style="color:var(--danger);border-color:rgba(217,83,79,.3)"><i data-lucide="rotate-ccw"></i> Reset Demo Data</button>
+              <p class="text-muted-2" style="font-size:.88rem">সব ডেমো ডেটা আগের অবস্থায় ফিরিয়ে নাও। প্রেজেন্টেশনের আগে কাজে লাগে।</p>
+              <button class="btn btn-ghost btn-block" id="resetBtn" style="color:var(--danger);border-color:rgba(217,83,79,.3)"><i data-lucide="rotate-ccw"></i> ডেমো ডেটা রিসেট</button>
             </div>
           </div>
           <div class="panel">
-            <div class="panel-head"><h3><i data-lucide="info" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> Account Type</h3></div>
+            <div class="panel-head"><h3><i data-lucide="info" style="width:18px;height:18px;vertical-align:middle;color:var(--teal)"></i> অ্যাকাউন্টের ধরন</h3></div>
             <div class="panel-body">
-              <div class="flex items-center gap-2"><span class="badge">Patient</span><span class="badge gray">Demo Account</span></div>
-              <p class="text-muted-2" style="font-size:.85rem;margin:.75rem 0 0">This is a demonstration profile. No real medical or personal data is stored on any server.</p>
+              <div class="flex items-center gap-2"><span class="badge">রোগী</span><span class="badge gray">ডেমো অ্যাকাউন্ট</span></div>
+              <p class="text-muted-2" style="font-size:.85rem;margin:.75rem 0 0">এটি একটি ডেমো প্রোফাইল। কোনো সার্ভারে প্রকৃত চিকিৎসা বা ব্যক্তিগত তথ্য সংরক্ষিত হয় না।</p>
             </div>
           </div>
         </div>
@@ -88,14 +88,14 @@
     document.getElementById('pJoined').value = p.joined || '';
     document.getElementById('pAddress').value = p.address || '';
     document.getElementById('profId').textContent = p.id || pid;
-    document.getElementById('profAvatar').textContent = initials(p.name || 'AR');
+    document.getElementById('profAvatar').textContent = initials(p.name || 'আর');
   }
 
   document.getElementById('profileForm').addEventListener('submit', e => {
     e.preventDefault();
     const name = document.getElementById('pName').value.trim();
     const email = document.getElementById('pEmail').value.trim();
-    if (!name || !email) { toast('Name and email are required.', 'warning'); return; }
+    if (!name || !email) { toast('নাম ও ইমেইল আবশ্যক।', 'warning'); return; }
     const list = DB.patients();
     const idx = list.findIndex(p => p.id === pid);
     if (idx >= 0) {
@@ -112,14 +112,14 @@
     if (s) { s.name = name; setSession(s); }
     renderSessionUser();
     document.getElementById('profAvatar').textContent = initials(name);
-    toast('Profile updated.', 'success');
+    toast('প্রোফাইল হালনাগাদ হয়েছে।', 'success');
   });
 
   document.getElementById('resetBtn').addEventListener('click', () => {
-    confirmAction({ title: 'Reset all demo data?', text: 'This will restore the original sample data.', confirmText: 'Reset', danger: true }).then(ok => {
+    confirmAction({ title: 'সব ডেমো ডেটা রিসেট?', text: 'এটি মূল নমুনা ডেটা ফিরিয়ে আনবে।', confirmText: 'রিসেট', danger: true }).then(ok => {
       if (!ok) return;
       DB.resetAll();
-      toast('Demo data reset.', 'success');
+      toast('ডেমো ডেটা রিসেট হয়েছে।', 'success');
       setTimeout(() => location.reload(), 700);
     });
   });

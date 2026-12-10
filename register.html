@@ -1,64 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Register — Smart Medicine Passport</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>নিবন্ধন — স্মার্ট মেডিসিন পাসপোর্ট</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/theme.css" />
 </head>
 <body>
 <div class="auth-wrap">
   <aside class="auth-side">
-    <a class="brand" href="index.html"><span class="logo-mark"><i data-lucide="shield-plus"></i></span> Smart Medicine Passport</a>
+    <a class="brand" href="index.html"><span class="logo-mark"><i data-lucide="shield-plus"></i></span> স্মার্ট মেডিসিন পাসপোর্ট</a>
     <div>
-      <h2>Start your health journey today.</h2>
-      <p>Create a free demo account and bring all your prescriptions, medicines and reminders together.</p>
-      <div class="auth-feature"><i data-lucide="check-circle-2"></i> Free demo account</div>
-      <div class="auth-feature"><i data-lucide="check-circle-2"></i> Store unlimited prescriptions</div>
-      <div class="auth-feature"><i data-lucide="check-circle-2"></i> Share securely via QR</div>
+      <h2>আজই তোমার স্বাস্থ্যযাত্রা শুরু করো।</h2>
+      <p>একটি বিনামূল্যের ডেমো অ্যাকাউন্ট খুলে তোমার সব প্রেসক্রিপশন, ওষুধ ও রিমাইন্ডার একসাথে আনো।</p>
+      <div class="auth-feature"><i data-lucide="check-circle-2"></i> বিনামূল্যের ডেমো অ্যাকাউন্ট</div>
+      <div class="auth-feature"><i data-lucide="check-circle-2"></i> অসীম প্রেসক্রিপশন সংরক্ষণ</div>
+      <div class="auth-feature"><i data-lucide="check-circle-2"></i> QR দিয়ে নিরাপদে শেয়ার</div>
     </div>
-    <p style="font-size:.8rem;position:relative;z-index:1">© 2024 Smart Medicine Passport — University Demo</p>
+    <p style="font-size:.8rem;position:relative;z-index:1">© ২০২৪ স্মার্ট মেডিসিন পাসপোর্ট — বিশ্ববিদ্যালয় ডেমো</p>
   </aside>
 
   <main class="auth-main">
     <div class="auth-card">
-      <h2>Create your account</h2>
-      <p style="color:var(--muted);font-size:.92rem;margin-bottom:1.5rem">This is a demo — no real account is created.</p>
+      <h2>তোমার অ্যাকাউন্ট খোলো</h2>
+      <p style="color:var(--muted);font-size:.92rem;margin-bottom:1.5rem">এটি একটি ডেমো — কোনো প্রকৃত অ্যাকাউন্ট তৈরি হয় না।</p>
 
       <div class="role-tabs" id="regRoleTabs">
-        <button type="button" class="role-tab active" data-role="patient"><i data-lucide="user"></i> Patient</button>
-        <button type="button" class="role-tab" data-role="pharmacy"><i data-lucide="store"></i> Pharmacy</button>
+        <button type="button" class="role-tab active" data-role="patient"><i data-lucide="user"></i> রোগী</button>
+        <button type="button" class="role-tab" data-role="pharmacy"><i data-lucide="store"></i> ফার্মেসি</button>
       </div>
 
       <form id="registerForm" novalidate>
         <div class="form-group">
-          <label class="form-label">Full Name</label>
-          <input class="form-control" id="rname" placeholder="Your full name" required />
+          <label class="form-label">পুরো নাম</label>
+          <input class="form-control" id="rname" placeholder="তোমার পুরো নাম" required />
         </div>
         <div class="form-group">
-          <label class="form-label">Email Address</label>
+          <label class="form-label">ইমেইল ঠিকানা</label>
           <input class="form-control" type="email" id="remail" placeholder="you@example.com" required />
         </div>
         <div class="grid grid-2" style="gap:.9rem">
           <div class="form-group">
-            <label class="form-label">Phone</label>
-            <input class="form-control" id="rphone" placeholder="+880 1700-000000" />
+            <label class="form-label">ফোন</label>
+            <input class="form-control" id="rphone" placeholder="+৮৮০ ১৭০০-০০০০০" />
           </div>
           <div class="form-group">
-            <label class="form-label">Password</label>
-            <input class="form-control" type="password" id="rpass" placeholder="Min 6 characters" required />
+            <label class="form-label">পাসওয়ার্ড</label>
+            <input class="form-control" type="password" id="rpass" placeholder="কমপক্ষে ৬ অক্ষর" required />
           </div>
         </div>
         <div class="form-group">
-          <label class="flex items-center gap-1" style="font-size:.85rem;color:var(--muted)"><input type="checkbox" id="terms" /> I agree to the demo terms &amp; privacy notice</label>
+          <label class="flex items-center gap-1" style="font-size:.85rem;color:var(--muted)"><input type="checkbox" id="terms" /> আমি ডেমো শর্তাবলী ও প্রাইভেসি নোটিশে সম্মত</label>
         </div>
-        <button type="submit" class="btn btn-teal btn-block btn-lg">Create Account</button>
+        <button type="submit" class="btn btn-teal btn-block btn-lg">অ্যাকাউন্ট তৈরি করো</button>
       </form>
 
-      <div class="demo-note"><i data-lucide="info" style="width:14px;height:14px;vertical-align:middle"></i> Registration is simulated. Use the demo logins on the <a href="login.html">login page</a> to explore the dashboards.</div>
+      <div class="demo-note"><i data-lucide="info" style="width:14px;height:14px;vertical-align:middle"></i> নিবন্ধন অনুকরণ করা হয়। ড্যাশবোর্ড ঘুরে দেখতে <a href="login.html">লগ ইন পেজের</a> ডেমো লগইন ব্যবহার করো।</div>
 
-      <div class="auth-switch">Already have an account? <a href="login.html">Sign in</a></div>
+      <div class="auth-switch">আগে থেকেই অ্যাকাউন্ট আছে? <a href="login.html">সাইন ইন</a></div>
     </div>
   </main>
 </div>
@@ -84,15 +84,15 @@
     const email = document.getElementById('remail').value.trim();
     const pass = document.getElementById('rpass').value;
     const terms = document.getElementById('terms').checked;
-    if (!name || !email || !pass) { toast('Please fill in all required fields.', 'warning'); return; }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('Please enter a valid email address.', 'error'); return; }
-    if (pass.length < 6) { toast('Password must be at least 6 characters.', 'error'); return; }
-    if (!terms) { toast('Please accept the demo terms to continue.', 'warning'); return; }
+    if (!name || !email || !pass) { toast('সব আবশ্যক ঘর পূরণ করুন।', 'warning'); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('একটি সঠিক ইমেইল ঠিকানা দিন।', 'error'); return; }
+    if (pass.length < 6) { toast('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।', 'error'); return; }
+    if (!terms) { toast('চালিয়ে যেতে ডেমো শর্তাবলীতে সম্মতি দিন।', 'warning'); return; }
     Swal.fire({
       icon: 'success',
-      title: 'Account created!',
-      html: 'Welcome, <strong>' + name.replace(/[<>&]/g,'') + '</strong>.<br>This is a demo — please sign in with the demo credentials.',
-      confirmButtonText: 'Go to Login',
+      title: 'অ্যাকাউন্ট তৈরি হয়েছে!',
+      html: 'স্বাগতম, <strong>' + name.replace(/[<>&]/g,'') + '</strong>।<br>এটি একটি ডেমো — অনুগ্রহ করে ডেমো লগইন তথ্য দিয়ে সাইন ইন করো।',
+      confirmButtonText: 'লগ ইনে যাও',
       confirmButtonColor: '#15958e',
     }).then(() => { location.href = 'login.html'; });
   });

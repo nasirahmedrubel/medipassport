@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Medicines — Smart Medicine Passport</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>আমার ওষুধ — স্মার্ট মেডিসিন পাসপোর্ট</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/theme.css" />
   <link rel="stylesheet" href="../assets/css/dashboard.css" />
 </head>
@@ -14,27 +14,27 @@
   <div class="sidebar-backdrop"></div>
   <div class="main">
     <header class="topbar">
-      <button class="icon-btn menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
-      <div class="page-title">My Medicines</div>
-      <div class="search-box"><i data-lucide="search"></i><input type="text" id="medSearch" placeholder="Search medicines..." /></div>
-      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
-      <span class="avatar" data-user-initials>AR</span>
+      <button class="icon-btn menu-toggle" aria-label="মেনু"><i data-lucide="menu"></i></button>
+      <div class="page-title">আমার ওষুধ</div>
+      <div class="search-box"><i data-lucide="search"></i><input type="text" id="medSearch" placeholder="ওষুধ খুঁজুন..." /></div>
+      <button class="icon-btn" aria-label="নোটিফিকেশন"><i data-lucide="bell"></i><span class="dot-notify"></span></button>
+      <span class="avatar" data-user-initials>আর</span>
     </header>
     <main class="content">
       <div class="flex justify-between items-center wrap mb-3" style="gap:1rem">
         <div>
-          <h1 style="font-size:1.4rem;margin-bottom:.25rem">My Medicines</h1>
-          <p style="color:var(--muted);margin:0">Manage your medicines and doctor's instructions.</p>
+          <h1 style="font-size:1.4rem;margin-bottom:.25rem">আমার ওষুধ</h1>
+          <p style="color:var(--muted);margin:0">তোমার ওষুধ ও ডাক্তারের নির্দেশনা পরিচালনা করো।</p>
         </div>
-        <button class="btn btn-teal" onclick="openMedForm()"><i data-lucide="plus"></i> Add Medicine</button>
+        <button class="btn btn-teal" onclick="openMedForm()"><i data-lucide="plus"></i> ওষুধ যোগ করো</button>
       </div>
 
       <div class="panel">
-        <div class="panel-head"><h3>All Medicines <span class="badge gray" id="medCount">0</span></h3></div>
+        <div class="panel-head"><h3>সব ওষুধ <span class="badge gray" id="medCount">০</span></h3></div>
         <div class="panel-body tight">
           <div class="table-wrap" style="border:none;border-radius:0">
             <table class="data-table">
-              <thead><tr><th>Medicine</th><th>Dosage</th><th>Frequency</th><th>Duration</th><th style="text-align:right">Actions</th></tr></thead>
+              <thead><tr><th>ওষুধ</th><th>ডোজ</th><th>খাওয়ার নিয়ম</th><th>সময়কাল</th><th style="text-align:right">অ্যাকশন</th></tr></thead>
               <tbody id="medTable"></tbody>
             </table>
           </div>
@@ -48,29 +48,29 @@
 <!-- Medicine form modal -->
 <div id="medModal" class="modal-mask hidden">
   <div class="modal-card">
-    <div class="modal-head"><h3 id="medModalTitle">Add Medicine</h3><button class="icon-btn" onclick="closeModal('medModal')"><i data-lucide="x"></i></button></div>
+    <div class="modal-head"><h3 id="medModalTitle">ওষুধ যোগ করো</h3><button class="icon-btn" onclick="closeModal('medModal')"><i data-lucide="x"></i></button></div>
     <div class="modal-body">
       <form id="medForm" novalidate>
         <input type="hidden" id="mId" />
-        <div class="form-group"><label class="form-label">Medicine Name</label><input class="form-control" id="mName" placeholder="e.g. Amoxicillin" required /></div>
+        <div class="form-group"><label class="form-label">ওষুধের নাম</label><input class="form-control" id="mName" placeholder="যেমন: Amoxicillin" required /></div>
         <div class="grid grid-2" style="gap:.9rem">
-          <div class="form-group"><label class="form-label">Strength</label><input class="form-control" id="mStrength" placeholder="e.g. 500 mg" /></div>
-          <div class="form-group"><label class="form-label">Form</label><input class="form-control" id="mForm" placeholder="e.g. Tablet" /></div>
+          <div class="form-group"><label class="form-label">শক্তি / মাত্রা</label><input class="form-control" id="mStrength" placeholder="যেমন: 500 mg" /></div>
+          <div class="form-group"><label class="form-label">ফর্ম</label><input class="form-control" id="mForm" placeholder="যেমন: ট্যাবলেট" /></div>
         </div>
         <div class="grid grid-2" style="gap:.9rem">
-          <div class="form-group"><label class="form-label">Dosage</label><input class="form-control" id="mDosage" placeholder="e.g. 1 tablet" required /></div>
-          <div class="form-group"><label class="form-label">Frequency</label><input class="form-control" id="mFrequency" placeholder="e.g. Three times daily" required /></div>
+          <div class="form-group"><label class="form-label">ডোজ</label><input class="form-control" id="mDosage" placeholder="যেমন: ১টি ট্যাবলেট" required /></div>
+          <div class="form-group"><label class="form-label">খাওয়ার নিয়ম</label><input class="form-control" id="mFrequency" placeholder="যেমন: দিনে তিনবার" required /></div>
         </div>
         <div class="grid grid-2" style="gap:.9rem">
-          <div class="form-group"><label class="form-label">Start Date</label><input class="form-control" type="date" id="mStart" /></div>
-          <div class="form-group"><label class="form-label">End Date</label><input class="form-control" type="date" id="mEnd" /></div>
+          <div class="form-group"><label class="form-label">শুরুর তারিখ</label><input class="form-control" type="date" id="mStart" /></div>
+          <div class="form-group"><label class="form-label">শেষ তারিখ</label><input class="form-control" type="date" id="mEnd" /></div>
         </div>
-        <div class="form-group"><label class="form-label">Duration</label><input class="form-control" id="mDuration" placeholder="e.g. 7 days" /></div>
-        <div class="form-group"><label class="form-label">Doctor</label><input class="form-control" id="mDoctor" placeholder="e.g. Dr. Mahmud Karim" /></div>
-        <div class="form-group"><label class="form-label">Doctor's Instructions</label><textarea class="form-control" id="mInstruction" placeholder="Instructions from your doctor..."></textarea></div>
+        <div class="form-group"><label class="form-label">সময়কাল</label><input class="form-control" id="mDuration" placeholder="যেমন: ৭ দিন" /></div>
+        <div class="form-group"><label class="form-label">ডাক্তার</label><input class="form-control" id="mDoctor" placeholder="যেমন: ডা. সাহিদা আক্তার" /></div>
+        <div class="form-group"><label class="form-label">ডাক্তারের নির্দেশনা</label><textarea class="form-control" id="mInstruction" placeholder="ডাক্তারের নির্দেশনা..."></textarea></div>
       </form>
     </div>
-    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('medModal')">Cancel</button><button class="btn btn-teal" onclick="saveMed()">Save</button></div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('medModal')">বাতিল</button><button class="btn btn-teal" onclick="saveMed()">সংরক্ষণ</button></div>
   </div>
 </div>
 
@@ -94,7 +94,7 @@
     const empty = document.getElementById('medEmpty');
     if (!list.length) {
       tbody.innerHTML = ''; empty.classList.remove('hidden');
-      empty.innerHTML = '<div class="empty-state"><div class="es-icon"><i data-lucide="pill"></i></div><h3>No medicines yet</h3><p>Add your first medicine to start tracking it.</p></div>';
+      empty.innerHTML = '<div class="empty-state"><div class="es-icon"><i data-lucide="pill"></i></div><h3>এখনো কোনো ওষুধ নেই</h3><p>ট্র্যাক শুরু করতে তোমার প্রথম ওষুধ যোগ করো।</p></div>';
       refreshIcons(); return;
     }
     empty.classList.add('hidden');
@@ -104,7 +104,7 @@
         '<td>' + escapeHtml(m.dosage) + '</td>' +
         '<td>' + escapeHtml(m.frequency) + '</td>' +
         '<td>' + escapeHtml(m.duration || '—') + '</td>' +
-        '<td style="text-align:right"><button class="btn btn-ghost btn-sm" onclick="viewMed(\'' + m.id + '\')">View</button> <button class="btn btn-ghost btn-sm" onclick="openMedForm(\'' + m.id + '\')">Edit</button> <button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="deleteMed(\'' + m.id + '\')">Delete</button></td>' +
+        '<td style="text-align:right"><button class="btn btn-ghost btn-sm" onclick="viewMed(\'' + m.id + '\')">দেখো</button> <button class="btn btn-ghost btn-sm" onclick="openMedForm(\'' + m.id + '\')">সম্পাদনা</button> <button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="deleteMed(\'' + m.id + '\')">মুছো</button></td>' +
       '</tr>'
     ).join('');
     refreshIcons();
@@ -117,15 +117,15 @@
       title: m.name + (m.strength ? ' ' + m.strength : ''),
       html:
         '<div style="text-align:left;font-size:.9rem">' +
-        '<p><strong>Form:</strong> ' + escapeHtml(m.form || '—') + '</p>' +
-        '<p><strong>Dosage:</strong> ' + escapeHtml(m.dosage) + '</p>' +
-        '<p><strong>Frequency:</strong> ' + escapeHtml(m.frequency) + '</p>' +
-        '<p><strong>Duration:</strong> ' + escapeHtml(m.duration || '—') + '</p>' +
-        '<p><strong>Start:</strong> ' + fmtDate(m.start) + ' &nbsp; <strong>End:</strong> ' + fmtDate(m.end) + '</p>' +
-        '<p><strong>Doctor:</strong> ' + escapeHtml(m.doctor || '—') + '</p>' +
-        '<div style="background:#f1f7f8;padding:.75rem 1rem;border-radius:10px;margin-top:.5rem"><strong>Instructions:</strong><br>' + escapeHtml(m.instruction || '—') + '</div>' +
+        '<p><strong>ফর্ম:</strong> ' + escapeHtml(m.form || '—') + '</p>' +
+        '<p><strong>ডোজ:</strong> ' + escapeHtml(m.dosage) + '</p>' +
+        '<p><strong>খাওয়ার নিয়ম:</strong> ' + escapeHtml(m.frequency) + '</p>' +
+        '<p><strong>সময়কাল:</strong> ' + escapeHtml(m.duration || '—') + '</p>' +
+        '<p><strong>শুরু:</strong> ' + fmtDate(m.start) + ' &nbsp; <strong>শেষ:</strong> ' + fmtDate(m.end) + '</p>' +
+        '<p><strong>ডাক্তার:</strong> ' + escapeHtml(m.doctor || '—') + '</p>' +
+        '<div style="background:#f1f7f8;padding:.75rem 1rem;border-radius:10px;margin-top:.5rem"><strong>নির্দেশনা:</strong><br>' + escapeHtml(m.instruction || '—') + '</div>' +
         '</div>',
-      confirmButtonText: 'Close', confirmButtonColor: '#15958e',
+      confirmButtonText: 'বন্ধ করো', confirmButtonColor: '#15958e',
     });
   }
 
@@ -136,7 +136,7 @@
     if (id) {
       const m = DB.medicine(id);
       if (m) {
-        document.getElementById('medModalTitle').textContent = 'Edit Medicine';
+        document.getElementById('medModalTitle').textContent = 'ওষুধ সম্পাদনা';
         document.getElementById('mId').value = m.id;
         document.getElementById('mName').value = m.name || '';
         document.getElementById('mStrength').value = m.strength || '';
@@ -150,7 +150,7 @@
         document.getElementById('mInstruction').value = m.instruction || '';
       }
     } else {
-      document.getElementById('medModalTitle').textContent = 'Add Medicine';
+      document.getElementById('medModalTitle').textContent = 'ওষুধ যোগ করো';
     }
     openModal('medModal');
   }
@@ -159,7 +159,7 @@
     const name = document.getElementById('mName').value.trim();
     const dosage = document.getElementById('mDosage').value.trim();
     const frequency = document.getElementById('mFrequency').value.trim();
-    if (!name || !dosage || !frequency) { toast('Please fill name, dosage and frequency.', 'warning'); return; }
+    if (!name || !dosage || !frequency) { toast('নাম, ডোজ ও খাওয়ার নিয়ম পূরণ করুন।', 'warning'); return; }
     const id = document.getElementById('mId').value;
     const rec = {
       id: id || smpUid('MED'),
@@ -175,17 +175,17 @@
       instruction: document.getElementById('mInstruction').value.trim(),
     };
     DB.saveMedicine(rec);
-    DB.addActivity('Ayesha Rahman', 'Patient', (id ? 'Updated' : 'Added') + ' a medicine', rec.name);
+    DB.addActivity('রুবাইয়া এনি', 'Patient', (id ? 'একটি ওষুধ হালনাগাদ করেছেন' : 'একটি ওষুধ যোগ করেছেন'), rec.name);
     closeModal('medModal');
-    toast('Medicine ' + (id ? 'updated' : 'added') + '.', 'success');
+    toast('ওষুধ ' + (id ? 'হালনাগাদ হয়েছে' : 'যোগ হয়েছে') + '।', 'success');
     render();
   }
 
   function deleteMed(id) {
-    confirmAction({ title: 'Delete medicine?', text: 'This demo record will be removed.', danger: true, confirmText: 'Delete' }).then(ok => {
+    confirmAction({ title: 'ওষুধ মুছবে?', text: 'এই ডেমো রেকর্ডটি সরানো হবে।', danger: true, confirmText: 'মুছো' }).then(ok => {
       if (!ok) return;
       DB.deleteMedicine(id);
-      toast('Medicine deleted.', 'success');
+      toast('ওষুধ মুছে ফেলা হয়েছে।', 'success');
       render();
     });
   }
