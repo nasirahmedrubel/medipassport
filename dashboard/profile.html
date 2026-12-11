@@ -88,7 +88,7 @@
     document.getElementById('pJoined').value = p.joined || '';
     document.getElementById('pAddress').value = p.address || '';
     document.getElementById('profId').textContent = p.id || pid;
-    document.getElementById('profAvatar').textContent = initials(p.name || 'আর');
+    document.getElementById('profAvatar').innerHTML = '<img src="' + userAvatarSrc('patient') + '" alt="">';
   }
 
   document.getElementById('profileForm').addEventListener('submit', e => {
@@ -111,7 +111,7 @@
     const s = getSession();
     if (s) { s.name = name; setSession(s); }
     renderSessionUser();
-    document.getElementById('profAvatar').textContent = initials(name);
+    document.getElementById('profAvatar').innerHTML = '<img src="' + userAvatarSrc('patient') + '" alt="">';
     toast('প্রোফাইল হালনাগাদ হয়েছে।', 'success');
   });
 

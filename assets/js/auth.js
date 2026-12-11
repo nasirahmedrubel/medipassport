@@ -54,6 +54,15 @@ function logoutUser() {
 }
 
 /* Populate a sidebar user block if present */
+const ROLE_AVATARS = {
+  patient: '../assets/img/avatar-patient.svg',
+  pharmacy: '../assets/img/avatar-pharmacy.svg',
+  admin: '../assets/img/avatar-admin.svg',
+};
+function userAvatarSrc(role) {
+  return ROLE_AVATARS[role] || ROLE_AVATARS.patient;
+}
+
 function renderSessionUser() {
   const s = getSession();
   if (!s) return;
@@ -63,6 +72,6 @@ function renderSessionUser() {
     el.textContent = map[s.role] || s.role;
   });
   document.querySelectorAll('[data-user-initials]').forEach(el => {
-    el.textContent = s.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+    el.innerHTML = '<img src="' + userAvatarSrc(s.role) + '" alt="">';
   });
 }

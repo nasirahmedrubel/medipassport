@@ -20,7 +20,12 @@
       "Shell(node C:\\Users\\NASIRA~1\\AppData\\Local\\Temp\\commandcode\\E--laravel-project-versity-assignment\\d686c1aa-15e1-4cee-8941-9845e33f2b4a\\scratchpad\\check_inline.js .)",
       "Shell(node C:\\Users\\NASIRA~1\\AppData\\Local\\Temp\\commandcode\\E--laravel-project-versity-assignment\\d686c1aa-15e1-4cee-8941-9845e33f2b4a\\scratchpad\\check_links.js .)",
       "Shell(php -S 127.0.0.1:8098)",
-      "Shell(node \"C:\\Users\\NASIRA~1\\AppData\\Local\\Temp\\commandcode\\E--laravel-project-versity-assignment\\d686c1aa-15e1-4cee-8941-9845e33f2b4a\\scratchpad\\check_links.js\" .)"
+      "Shell(node \"C:\\Users\\NASIRA~1\\AppData\\Local\\Temp\\commandcode\\E--laravel-project-versity-assignment\\d686c1aa-15e1-4cee-8941-9845e33f2b4a\\scratchpad\\check_links.js\" .)",
+      "Shell(where:*)",
+      "Shell(if:*)",
+      "Shell(C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe:*)",
+      "powershell",
+      "Shell(dir:*)"
     ],
     "deny": [],
     "defaultMode": "default"
